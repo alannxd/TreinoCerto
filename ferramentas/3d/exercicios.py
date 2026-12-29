@@ -549,6 +549,185 @@ ex('elevacao_joelhos_apoio', 'core', '', 48,
    dict(quadril=(0, 0.02, 0.99), tronco=-10, curva=16, perna=(68, 176)), lambda: monta(cadeira_romana()), 8)
 
 
+# ================================================================ SEGUNDO LOTE
+DECLINADO = dict(DEITADO, quadril=(0, 0, 0.72), tronco=-108, perna=(66, 172), abducao=9)
+
+
+def banco_declinado():
+    almofada((0, -0.27, 0.51), (0.28, 0.85, 0.08), -17, (0, -0.31, 0.95))
+    tubo((0, -0.5, 0.03), (0, -0.5, 0.4), 0.03)
+    tubo((0, 0.1, 0.03), (0, 0.1, 0.58), 0.03)
+    tubo((0, -0.6, 0.03), (0, 0.45, 0.03), 0.03)
+    pes(-0.6)
+    pes(0.45)
+    tubo((0, 0.1, 0.58), (0, 0.295, 0.705), 0.025)
+    tubo((-0.24, 0.286, 0.71), (0.24, 0.286, 0.71), 0.05, estofado())
+
+
+def cabos_cruzados(z):
+    """Torres dos dois lados, com cada mão puxando o cabo do lado oposto."""
+    r = []
+    for l, s in (('l', 1), ('r', -1)):
+        r += polia(0, z, x=s * 1.3, ao_lado=True, sentido=-s) + [cabo((s * 1.17, 0, z), ponto('pega_' + ('r' if l == 'l' else 'l')))]
+    return r + pegadores()
+
+
+def apoio_scott():
+    cadeira(base_f=(-0.3, 0.3))
+    almofada((0, 0.375, 0.8), (0.52, 0.3, 0.08), 38, (0, 0.616, 0.788), bracos=True)
+    perfil((0, 0.44, 0.05), (0, 0.38, 0.74), 0.06)
+    perfil((0, 0.3, 0.04), (0, 0.6, 0.04), 0.07)
+
+
+ex('supino_declinado_halter', 'peito', 'triceps ombros', 58,
+   dict(DECLINADO, mao=(0.2, -0.4, 1.17), palma=(0, 1, 0.3), cotovelo=(1, 0.5, -0.5), escapula=-8), dict(mao=(0.38, -0.27, 0.85)),
+   lambda: monta(banco_declinado(), halteres()), 16)
+ex('supino_neutro_halter', 'peito', 'triceps ombros', 58,
+   dict(DEITADO, mao=(0.17, -0.41, 1.1), cotovelo=(0.45, 1, -0.4), escapula=-8, **NEUTRA), dict(mao=(0.25, -0.27, 0.77)),
+   lambda: monta(banco_reto(-0.22), halteres()), 18)
+ex('crossover_medio', 'peito', '', 18,
+   dict(EM_PE, quadril=(0, 0.02, 0.9), tronco=4, pe=(0.12, 0.18, 0), pe_d=(0.12, -0.18, 0), pe_ang_d=18, mao=(0.72, 0.12, 1.3),
+        cotovelo=(0.6, -1, 0), pega=(0, 0, 1), palma=(-0.4, 1, 0)),
+   dict(mao=(0.05, 0.5, 1.26), cotovelo=(1, -0.2, 0), palma=(-1, 0.2, 0), escapula=8), lambda: monta(torres_dos_lados(1.34)), 10)
+ex('flexao_aberta', 'peito', 'triceps ombros core', 48, dict(FLEXAO, mao=(0.42, 1.25, 0.008), cotovelo=(1, -0.5, 0.2), quadril=(0, 0.825, 0.385), tronco=73),
+   dict(quadril=(0, 0.85, 0.235), tronco=83.5), sobe=14)
+ex('flexao_declinada', 'peito', 'triceps ombros core', 60,
+   dict(FLEXAO, quadril=(0, 0.83, 0.55), tronco=89, cabeca=-20, pe=(0.1, -0.09, 0.45), pe_ang=80, mao=(0.3, 1.33, 0.008)), dict(quadril=(0, 0.84, 0.38), tronco=102),
+   lambda: monta(banco_de_lado(-0.17, 0.44, 0.45, apoia=False)), 12)
+ex('paralelas_peito', 'peito', 'triceps ombros', 60,
+   dict(quadril=(0, -0.06, 1.2), tronco=20, cabeca=-6, perna=(176, 256), ponta=30, mao=(0.31, 0.06, 1.1), cotovelo=(0.7, -1, 0.2), **NEUTRA),
+   dict(quadril=(0, -0.14, 0.97), tronco=38, encolher=8),
+   lambda: monta(*[tubo((s * 0.31, -0.35, 1.1), (s * 0.31, 0.4, 1.1), 0.02) for s in (-1, 1)],
+                 *[tubo((s * 0.31, f, 0), (s * 0.31, f, 1.1), 0.03) for s in (-1, 1) for f in (-0.35, 0.4)],
+                 *[tubo((-0.31, f, 0.03), (0.31, f, 0.03), 0.03) for f in (-0.35, 0.4)]), 10)
+
+ex('remada_curvada_supinada', 'costas', 'biceps posterior lombar', 128,
+   dict(CURVADO, mao=(0.22, 0.14, 0.52), palma=(0, 1, 0), cotovelo=(0.25, -1, 0.6)), dict(mao=(0.22, 0.03, 0.825), escapula=-12),
+   lambda: monta(nas_maos(barra())))
+ex('remada_smith', 'costas', 'biceps posterior lombar', 128,
+   dict(CURVADO, mao=(0.27, 0.1, 0.53), palma=(0, -1, 0), cotovelo=(0.6, -1, 0.6)), dict(mao=(0.27, 0.1, 0.86), escapula=-12),
+   lambda: monta(smith(0.1, 1.95), nas_maos(barra_smith())))
+ex('remada_sentada_aberta', 'costas', 'biceps ombro_tras', 128,
+   dict(quadril=(0, 0, 0.42), tronco=12, pe=(0.13, 0.72, 0.2), pe_ang=-52, pe_calcanhar=True, abre_pe=5, mao=(0.32, 0.52, 0.8),
+        palma=(0, 0, -1), cotovelo=(1, -0.5, -0.1), escapula=10), dict(tronco=-4, mao=(0.32, 0.17, 0.8), escapula=-12),
+   lambda: monta(almofada((0, -0.05, 0.27), (0.34, 0.62, 0.08)), perfil((0, -0.2, 0.04), (0, -0.2, 0.22), 0.06), perfil((0, -0.32, 0.05), (0, 1.25, 0.05), 0.08),
+                 pes(-0.32, 0.26), polia(1.3, 0.74, altura=1.6), caixa((0, 0.89, 0.27), (0.46, 0.03, 0.3), escuro(), rot=-25), perfil((0, 0.92, 0.05), (0, 0.92, 0.22), 0.06),
+                 cabo((0, 1.17, 0.74), meio()), nas_maos(tubo_solto(0.85))), 14)
+ex('puxada_unilateral', 'costas', 'biceps', 145,
+   dict(PUXADA, mao=(0.2, 0.12, 1.6), cotovelo=(0.8, 0.4, -1), braco_d=(174, 158), abre_d=24, mao_aberta_d=True, pega_d=(1, 0, 0), palma_d=(0, 0, -1), **NEUTRA),
+   dict(tronco=-8, mao=(0.24, 0.1, 1.15), encolher=-6, escapula=-10, encolher_d=0, escapula_d=0),
+   lambda: monta(cadeira(base_f=(-0.3, 0.2)), apoio_das_coxas(), estacao(0.95, 0.85), cabo((0, 0.1, 1.97), ponto('pega_l')), pegadores('l')))
+ex('pulldown_corda', 'costas', '', 132,
+   dict(quadril=(0, -0.12, 0.9), tronco=24, cabeca=-12, pe=(0.14, 0, 0), mao=(0.1, 0.62, 1.42), pega=(0, -0.5, 1), palma=(-1, 0, 0), cotovelo=(1, -0.4, 0.6)),
+   dict(tronco=16, mao=(0.24, 0.17, 0.78), pega=(0, 1, 0.4)), lambda: monta(estacao(1.15, 0.45), corda((0, 0.7, 1.97))))
+
+ex('desenvolvimento_halter_em_pe', 'ombros', 'triceps', 32, dict(EM_PE, mao=(0.33, 0.07, 1.5), palma=(0, 1, 0), cotovelo=(1, 0.3, -1)), dict(mao=(0.2, 0.0, 2.02), encolher=8), halteres, 8)
+ex('elevacao_lateral_sentado', 'ombros', '', 22, dict(SENTADO, tronco=0, braco=(180, 176), abre=20, **NEUTRA), dict(braco=(176, 168), abre=84, abre2=80, palma=(0, 0, -1)),
+   lambda: monta(banco_reto(-0.12, altura=0.49, comprimento=0.7), halteres()))
+ex('elevacao_frontal_anilha', 'ombros', '', 52, dict(EM_PE, mao=(0.155, 0.2, 0.82), cotovelo=(1, -0.6, 0), **NEUTRA), dict(mao=(0.155, 0.58, 1.4), pega=(0, 0, 1)), lambda: monta(disco_nas_maos()))
+ex('elevacao_frontal_cabo', 'ombros', '', 60,
+   dict(EM_PE, braco=(176, 172), abre=8, braco_d=(180, 174), abre_d=8, **PRONADA), dict(braco=(92, 88), palma=(0, 0, -1), braco_d=(180, 174), palma_d=(0, -1, 0), pega_d=(1, 0, 0)),
+   lambda: monta(polia(-1.05, 0.2, x=0.27, sentido=1), cabo((0.27, -0.92, 0.2), ponto('pega_l')), pegadores('l')))
+ex('crucifixo_inverso_curvado', 'ombro_tras', 'trapezio lombar', 150, dict(CURVADO, tronco=66, cabeca=-20, braco=(180, 172), abre=6, escapula=10, **NEUTRA),
+   dict(abre=82, abre2=76, palma=(0, 0, -1), escapula=-14), halteres, 16)
+ex('crucifixo_inverso_cabo', 'ombro_tras', 'trapezio', 160,
+   dict(EM_PE, mao=(-0.06, 0.52, 1.36), mao_d=(-0.06, 0.52, 1.46), pega=(0, 0, 1), palma=(-1, 0, 0), cotovelo=(1, -0.4, 0), escapula=10),
+   dict(mao=(0.72, 0.1, 1.42), mao_d=(0.72, 0.1, 1.42), palma=(0, 1, 0), escapula=-14), lambda: monta(cabos_cruzados(1.6)), 12)
+
+ex('rosca_direta_halter', 'biceps', '', 35, dict(LADO, braco=(178, 168), abre=15, **SUPINADA), dict(braco=(174, 42), palma=(0, -1, 0.4)), halteres)
+ex('rosca_martelo_cruzada', 'biceps', 'antebraco', 24, dict(LADO, braco=(180, 164), abre=19, abre2=19), dict(braco=(160, 40), abre=8, abre2=46, pega=(0.3, 0.5, 1), braco_d=(180, 164), abre_d=19, abre2_d=19, pega_d=(0, 1, 0), palma_d=(-1, 0, 0)), halteres)
+ex('rosca_unilateral_cabo', 'biceps', '', 42, dict(EM_PE, braco=(182, 160), abre=6, braco_d=(180, 172), abre_d=10, **SUPINADA),
+   dict(braco=(174, 42), palma=(0, -1, 0.6), braco_d=(180, 172), palma_d=(0, 1, 0)),
+   lambda: monta(polia(1.0, 0.18, x=0.2), cabo((0.2, 0.87, 0.18), ponto('pega_l')), pegadores('l')))
+ex('rosca_scott_barra', 'biceps', '', 55,
+   dict(quadril=(0, 0, 0.6), tronco=14, pe=(0.18, 0.4, 0), braco=(128, 122), abre=2, pega=(1, 0, 0), palma=(0, 0, 1)), dict(braco=(128, 22), palma=(0, -1, 0.3)),
+   lambda: monta(apoio_scott(), nas_maos(barra(0.1, 1.1))))
+ex('rosca_scott_halter', 'biceps', '', 50,
+   dict(quadril=(0, 0, 0.6), tronco=14, pe=(0.18, 0.4, 0), braco=(128, 122), abre=2, pega=(1, 0, 0), palma=(0, 0, 1), mao_aberta_d=True, pega_d=(1, 0, 0), palma_d=(0, 0, -1), braco_d=(128, 122)),
+   dict(braco=(128, 22), palma=(0, -1, 0.3), braco_d=(128, 122), pega_d=(1, 0, 0), palma_d=(0, 0, -1)), lambda: monta(apoio_scott(), na_mao(halter(), 'l')))
+ex('rosca_polia_alta', 'biceps', '', 12, dict(EM_PE, mao=(0.7, 0.06, 1.46), cotovelo=(0.3, 0.2, -1), pega=(0, 1, 0), palma=(0, 0, 1)),
+   dict(mao=(0.29, 0.09, 1.62), palma=(-1, 0, -0.3)), lambda: monta(torres_dos_lados(1.62)), 8)
+
+ex('triceps_testa_halter', 'triceps', '', 105, dict(DEITADO, braco=(-6, -4), abre=-1, pega=(0, 1, 0), palma=(-1, 0, 0)), dict(braco=(-14, -118), pega=(0, 0, 1)), lambda: monta(banco_reto(-0.22), halteres()), 14)
+ex('triceps_frances_barra', 'triceps', '', 145,
+   dict(SENTADO, mao=(0.13, -0.24, 1.24), pega=(1, 0, 0), palma=(0, -0.3, 1), cotovelo=(0.45, 0.4, 1), encolher=18), dict(mao=(0.13, -0.02, 1.7), palma=(0, 0.3, 1)),
+   lambda: monta(cadeira(encosto=4, altura=0.42), nas_maos(barra(0.09, 1.0))))
+ex('triceps_unilateral_cabo', 'triceps', '', 118, dict(CABO_ALTO, braco=(182, 58), abre=6, pega=(1, 0, 0), palma=(0, 0.6, -1), palma_d=(0, -1, 0), braco_d=(180, 160), abre_d=9),
+   dict(braco=(177, 160), palma=(0, -1, -0.6), braco_d=(180, 160), palma_d=(0, -1, 0)), lambda: monta(estacao(0.95, 0.5, x=0.2), cabo((0.2, 0.45, 1.97), ponto('pega_l')), pegadores('l')))
+ex('triceps_supinado_polia', 'triceps', '', 118, dict(CABO_ALTO, braco=(182, 58), abre=5, pega=(1, 0, 0), palma=(0, -0.6, 1)), dict(braco=(177, 154), palma=(0, 1, 0.6)),
+   lambda: monta(estacao(0.95, 0.5), cabo((0, 0.45, 1.97), meio()), nas_maos(tubo_solto(0.5))))
+ex('triceps_coice_cabo', 'triceps', '', 112, dict(CURVADO, tronco=58, braco=(244, 170), abre=15, braco_d=(180, 160), abre_d=6, **NEUTRA),
+   dict(braco=(246, 246), braco_d=(180, 160), abre_d=6, abre=15), lambda: monta(polia(1.05, 0.7, x=0.3), cabo((0.3, 0.92, 0.7), ponto('pega_l')), pegadores('l')))
+
+ex('afundo_corporal', 'quadriceps', 'gluteos posterior', 62,
+   dict(quadril=(0, 0, 0.84), tronco=0, pe=(0.11, 0.4, 0), pe_d=(0.11, -0.42, 0), pe_ang_d=42, abre_pe=4, mao=(0.19, 0.06, 0.98), mao_no_tronco=True, dica_no_tronco=True, mao_aberta=True, pega=(0, 0.3, 1), palma=(-1, 0, 0), cotovelo=(1, -0.6, 0)),
+   dict(quadril=(0, 0.02, 0.5), pe_ang_d=62))
+ex('afundo_barra', 'quadriceps', 'gluteos posterior', 55,
+   dict(quadril=(0, 0, 0.84), tronco=4, pe=(0.11, 0.4, 0), pe_d=(0.11, -0.42, 0), pe_ang_d=42, abre_pe=4, **NAS_COSTAS), dict(quadril=(0, 0.0, 0.5), tronco=8, pe_ang_d=62), lambda: monta(nas_maos(barra())), 10)
+ex('agachamento_bulgaro_corporal', 'quadriceps', 'gluteos posterior', 62,
+   dict(quadril=(0, 0.02, 0.84), tronco=6, pe=(0.1, 0.24, 0), pe_d=(0.1, -0.52, 0.47), pe_ang_d=95, abre_pe=4, joelho_d=(0.1, 1, -1), mao=(0.04, 0.25, 1.24), mao_no_tronco=True, dica_no_tronco=True,
+        pega=(0, 0, 1), palma=(-1, 0, 0), cotovelo=(1, 0, -0.8)), dict(quadril=(0, -0.04, 0.52), tronco=14), lambda: monta(banco_de_lado(-0.56)))
+ex('agachamento_halter', 'quadriceps', 'gluteos posterior', 48, dict(AGACHA, pe=(0.15, 0, 0), abre_pe=10, joelho=(0.15, 1, 0), braco=(180, 176), abre=17, **NEUTRA),
+   dict(quadril=(0, -0.24, 0.52), tronco=36, cabeca=-22, braco=(180, 176)), halteres)
+ex('agachamento_sumo_corporal', 'quadriceps', 'gluteos adutores', 22,
+   dict(quadril=(0, 0, 0.86), tronco=2, pe=(0.38, 0, 0), abre_pe=38, joelho=(0.8, 1, 0), mao=(0.04, 0.25, 1.24), mao_no_tronco=True, dica_no_tronco=True, pega=(0, 0, 1), palma=(-1, 0, 0), cotovelo=(1, 0, -0.8)),
+   dict(quadril=(0, -0.12, 0.52), tronco=16, cabeca=-10))
+ex('extensora_unilateral', 'quadriceps', '', 55,
+   dict(SENTADO, quadril=(0, 0, 0.64), tronco=-10, perna=(88, 186), perna_d=(88, 186), abducao=5, braco=(172, 168), abre=12, **NEUTRA), dict(perna=(86, 94), perna_d=(88, 186)),
+   lambda: monta(cadeira(0.53, encosto=10), rolo_na_perna(1, pernas='l'), pilha(-0.78, altura=1.5), punhos_do_banco()))
+ex('afundo_lateral', 'quadriceps', 'adutores gluteos', 18,
+   dict(quadril=(0, 0, 0.8), tronco=6, pe=(0.46, 0, 0), abre_pe=14, joelho=(0.3, 1, 0), mao=(0.04, 0.25, 1.24), mao_no_tronco=True, dica_no_tronco=True, pega=(0, 0, 1), palma=(-1, 0, 0), cotovelo=(1, 0, -0.8)),
+   dict(quadril=(0.3, -0.2, 0.55), tronco=30, cabeca=-14), sobe=10)
+ex('subida_banco_corporal', 'quadriceps', 'gluteos', 62,
+   dict(quadril=(0, -0.02, 0.88), tronco=14, pe=(0.1, 0.32, 0.4), pe_d=(0.1, -0.08, 0), pe_ang_d=22, abre_pe=4, braco=(180, 150), abre=12, mao_aberta=True, **NEUTRA),
+   dict(quadril=(0, 0.3, 1.32), tronco=2, pe_d=(0.1, 0.24, 0.4), pe_ang_d=0, braco=(176, 172)), lambda: monta(passo(0.4, altura=0.4, tamanho=(0.6, 0.5))), 10)
+
+ex('bom_dia_barra', 'posterior', 'gluteos lombar', 112, dict(EM_PE, tronco=4, **NAS_COSTAS), dict(quadril=(0, -0.22, 0.88), tronco=70, cabeca=-28), lambda: monta(nas_maos(barra(0.16))))
+ex('stiff_smith', 'posterior', 'gluteos lombar', 118, dict(STIFF, quadril=(0, -0.04, 0.925), mao=(0.24, 0.15, 0.805)), dict(quadril=(0, -0.25, 0.88), tronco=72, cabeca=-30, mao=(0.24, 0.15, 0.47)),
+   lambda: monta(smith(0.15, 1.95), nas_maos(barra_smith())))
+ex('mesa_flexora_unilateral', 'posterior', '', 112,
+   dict(quadril=(0, 0, 0.63), tronco=90, cabeca=-30, perna=(270, 268), perna_d=(270, 268), ponta=20, abducao=3, mao=(0.24, 0.62, 0.42), cotovelo=(1, 0.4, -0.3), pega=(0, 1, 0), palma=(-1, 0, 0)),
+   dict(perna=(270, 372), ponta=0, perna_d=(270, 268), ponta_d=20),
+   lambda: monta(almofada((0, 0.12, 0.47), (0.38, 1.1, 0.08)), perfil((0, 0.45, 0.04), (0, 0.45, 0.42), 0.06), perfil((0, -0.25, 0.04), (0, -0.25, 0.42), 0.06),
+                 perfil((0, -0.55, 0.04), (0, 1.1, 0.04), 0.07), pes(-0.55, 0.3), rolo_na_perna(-1, pernas='l'), pilha(1.12, altura=1.4),
+                 *[tubo((s * 0.24, 0.53, 0.42), (s * 0.24, 0.72, 0.42), 0.016, anilha_mat()) for s in (-1, 1)],
+                 *[tubo((s * 0.24, 0.55, 0.42), (s * 0.1, 0.5, 0.42), 0.014, aco()) for s in (-1, 1)]), 16)
+
+ex('elevacao_pelvica_unilateral', 'gluteos', 'posterior core', 92,
+   dict(PONTE, pe=(0.1, 0.36, 0), perna_d=(42, 100), ponta_d=10, mao=(0.62, -0.5, 0.46), mao_aberta=True, dedos=(1, 0, 0), pega=(0, 1, 0), palma=(0, 0, -1), cotovelo=(0.4, -1, 0.4)),
+   dict(quadril=(0, -0.08, 0.51), tronco=-90, cabeca=30, perna_d=(14, 92)), lambda: monta(banco_de_lado(-0.58, 0.41)), 12)
+ex('abducao_quatro_apoios', 'gluteos', 'abdutores', 150, QUATRO, dict(perna=(184, 270), abducao=62, ponta=40, perna_d=(180, 270), ponta_d=70, abducao_d=3), sobe=18)
+ex('coice_solo_estendido', 'gluteos', 'posterior', 112, dict(QUATRO, perna=(245, 250), ponta=30, perna_d=(180, 270), ponta_d=70), dict(perna=(276, 280), ponta=20, perna_d=(180, 270), ponta_d=70), sobe=16)
+
+ex('panturrilha_halter', 'panturrilha', '', 128, dict(NO_DEGRAU, braco=(178, 175), abre=13, **NEUTRA), SOBE_PONTA, lambda: monta(passo(0.2, altura=0.1, tamanho=(0.6, 0.22)), halteres()), 6)
+
+ex('abdominal_bicicleta', 'core', '', 66,
+   dict(CHAO, cabeca=14, curva=30, torce=26, perna=(8, 104), perna_d=(66, 72), abducao=2, ponta=20, mao=(0.13, -0.05, 1.63), mao_no_tronco=True, dica_no_tronco=True, mao_aberta=True, pega=(0, 0, 1), palma=(-1, 0, 0), cotovelo=(1, 0.3, 0)),
+   dict(torce=-26, perna=(66, 72), perna_d=(8, 104)), sobe=16)
+ex('abdominal_canivete', 'core', '', 72, dict(CHAO, cabeca=6, perna=(86, 88), abducao=2, ponta=25, braco=(-80, -82), abre=0, mao_aberta=True, **NEUTRA),
+   dict(quadril=(0, 0, 0.13), tronco=-62, curva=34, perna=(32, 34), braco=(66, 66)), sobe=14)
+ex('canoinha', 'core', '', 72, dict(CHAO, curva=26, cabeca=10, perna=(78, 80), abducao=2, ponta=25, braco=(-56, -58), abre=0, mao_aberta=True, **NEUTRA), dict(perna=(78, 80.5)), sobe=12, isometrico=True)
+ex('prancha_alta', 'core', 'ombros', 60, FLEXAO, dict(quadril=(0, 0.825, 0.412)), sobe=12, isometrico=True)
+ex('elevacao_pernas_barra', 'core', '', 58, dict(BARRA_FIXA, mao=(0.26, 0.02, 2.12), perna=(178, 180), ponta=25, quadril=(0, 0.0, 1.075)),
+   dict(quadril=(0, -0.1, 1.09), tronco=8, curva=20, perna=(84, 88)), lambda: monta(portico(0.02)), 6)
+ex('inclinacao_lateral_halter', 'core', '', 8,
+   dict(EM_PE, inclina=12, braco=(180, 178), abre=6, abre_d=16, **NEUTRA),
+   dict(inclina=-11, abre=17, abre_d=6), lambda: monta(na_mao(halter(), 'l')), 8)
+ex('rotacao_cabo', 'core', '', 20,
+   dict(EM_PE, quadril=(0, -0.02, 0.89), pe=(0.22, 0, 0), torce=-34, mao=(-0.24, 0.42, 1.2), mao_d=(0.3, 0.42, 1.2), cotovelo=(1, -0.3, -0.6), pega=(0, 0, 1), palma=(-1, 0, 0)),
+   dict(torce=34, mao=(0.3, 0.42, 1.2), mao_d=(-0.24, 0.42, 1.2)),
+   lambda: monta(polia(0.36, 1.2, x=-1.35, ao_lado=True, sentido=1), cabo((-1.22, 0.36, 1.2), meio()), pegadores('l')))
+
+ex('sustentacao_halteres', 'antebraco', 'trapezio core', 30, dict(LADO, abre=12), dict(encolher=1), halteres, isometrico=True)
+ex('rosca_inversa_cabo', 'antebraco', 'biceps', 42, dict(EM_PE, braco=(173, 148), abre=4, **PRONADA), dict(braco=(174, 48), palma=(0, 1, -0.6)),
+   lambda: monta(polia(1.0, 0.18), cabo((0, 0.87, 0.18), meio()), nas_maos(tubo_solto(0.6))))
+ex('remada_alta_barra', 'trapezio', 'ombros biceps', 30, dict(EM_PE, mao=(0.2, 0.18, 0.805), palma=(0, -1, 0), cotovelo=(1, -0.2, 0.5)), dict(mao=(0.2, 0.19, 1.22), encolher=10),
+   lambda: monta(nas_maos(barra(0.13, 1.15))))
+ex('encolhimento_smith', 'trapezio', '', 150, dict(EM_PE, mao=(0.27, 0.17, 0.79), palma=(0, -1, 0), cotovelo=(1, -0.6, 0), encolher=-4), dict(mao=(0.27, 0.17, 0.865), encolher=20),
+   lambda: monta(smith(0.17, 1.95), nas_maos(barra_smith())))
+ex('abducao_em_pe', 'abdutores', 'gluteos', 20, dict(NO_POSTE, perna=(180, 180), abducao=2), dict(abducao=38), lambda: monta(poste(-0.42, 0.3)), 10)
+
+
 ARCOS = {
     # Mãos que se movem em arco, com o cotovelo parado: ponto na metade do caminho.
     'arnold_halter': dict(arco_palma=(-1, 0, 0), arco_pega=(0, -1, 0)),
@@ -564,6 +743,15 @@ ARCOS = {
     'terra_sumo': dict(arco_mao=(0.17, 0.205, 0.5)),
     'stiff_barra': dict(arco_mao=(0.24, 0.2, 0.66)),
     'stiff_halter': dict(arco_mao=(0.23, 0.215, 0.66)),
+    'crossover_medio': dict(arco_mao=(0.54, 0.46, 1.28)),
+    'crucifixo_inverso_cabo': dict(arco_mao=(0.44, 0.5, 1.4), arco_mao_d=(0.44, 0.5, 1.45)),
+    'elevacao_frontal_anilha': dict(arco_mao=(0.155, 0.49, 1.04)),
+    'pulldown_corda': dict(arco_mao=(0.17, 0.52, 0.98)),
+    'rotacao_cabo': dict(arco_mao=(0.03, 0.55, 1.2), arco_mao_d=(0.03, 0.55, 1.2)),
+    'stiff_smith': dict(arco_mao=(0.24, 0.15, 0.665)),
+    'rosca_polia_alta': dict(arco_mao=(0.5, 0.1, 1.72)),
+    'triceps_frances_barra': dict(arco_mao=(0.13, -0.28, 1.52)),
+    'subida_banco_corporal': dict(arco_pe_d=(0.1, -0.06, 0.36)),
     'subida_banco': dict(arco_pe_d=(0.1, -0.06, 0.36)),
     'perdigueiro': dict(arco_mao_d=(0.19, 0.82, 0.16)),
 }

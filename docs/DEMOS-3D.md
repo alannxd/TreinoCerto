@@ -37,6 +37,9 @@ python ferramentas/3d/midia.py
 Sem nomes no fim, `gerar.py` e `montar.py` fazem todos. `gerar.py` pula quadros que já existem: apague a pasta do
 exercício depois de mudar a pose.
 
+Em computador sem placa de vídeo, ponha `MOTOR=cycles` antes do comando. O segundo lote, de 55 exercícios, foi feito assim no
+Linux, com o módulo `bpy` 5.1 do PyPI e o MPFB 2.0.18.
+
 ## Conferir
 
 Com 0 quadros, `gerar.py` não desenha nada e só confere:
@@ -51,6 +54,8 @@ blender -b --python ferramentas/3d/gerar.py -- C:\pasta\corpo.blend C:\pasta\x 0
 | `BOIA` | Um estofado ficou longe do corpo |
 | `SOLTA` | A mão ou o pé não alcança onde deveria. Até 1,5 cm é normal |
 | `TRANCO` | Mão, cotovelo ou joelho salta de um quadro para o outro. Quase sempre é a `palma` apontando para o lado errado |
+
+A conferência não vê o chão nem o sentido do gesto: olhe sempre a primeira e a última imagem.
 
 ## Exercício novo
 

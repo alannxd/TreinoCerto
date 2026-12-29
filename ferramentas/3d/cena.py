@@ -1,5 +1,6 @@
 """Luz, câmera, cores e gravação, iguais em todas as demonstrações."""
 import math
+import os
 
 import bpy
 from mathutils import Vector
@@ -112,7 +113,8 @@ def _luz(nome, lugar, alvo, forca, tamanho, hexa='#FFFFFF'):
 
 def montar(tamanho=480, amostras=32):
     s = bpy.context.scene
-    s.render.engine = 'BLENDER_EEVEE_NEXT'
+    # O Blender 5 voltou a chamar o Eevee pelo nome antigo.
+    s.render.engine = 'BLENDER_EEVEE' if bpy.app.version[0] >= 5 else 'BLENDER_EEVEE_NEXT'
     s.eevee.taa_render_samples = amostras
     s.eevee.use_raytracing = False
     s.eevee.shadow_ray_count = 3
@@ -126,6 +128,10 @@ def montar(tamanho=480, amostras=32):
     f.inputs[1].default_value = 0.35
     # O fundo sai exatamente na cor do app, qualquer que seja a luz.
     s.render.film_transparent = True
+    if os.environ.get('MOTOR') == 'cycles':  # sem placa de vídeo, é muito mais rápido e o resultado é quase igual
+        s.render.engine = 'CYCLES'
+        s.cycles.device, s.cycles.samples, s.cycles.max_bounces = 'CPU', 8, 3
+        s.cycles.use_denoising = s.render.use_persistent_data = True
 
 
 def iluminar(direcao):
