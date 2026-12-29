@@ -28,6 +28,8 @@ export interface Ajustes {
   /** Quando a pessoa preferiu manter o número de dias do plano. */
   manteveDiasEm?: number;
   ultimaCopiaEm?: number;
+  /** Quando a pessoa deixou o lembrete da cópia para depois. */
+  adiouCopiaEm?: number;
 }
 
 /** Último valor lido de cada chave. O mesmo texto devolve o mesmo objeto, que ninguém deve alterar. */

@@ -170,3 +170,12 @@ export function sugerirDias(
   const novo = Math.max(2, ...feitas);
   return novo < perfil.diasPorSemana ? novo : null;
 }
+
+const TREINOS_PARA_LEMBRAR = 8;
+const DIAS_ENTRE_COPIAS = 30;
+
+/** Hora de lembrar da cópia: há treinos que só existem neste aparelho, e faz um mês desde a última cópia ou recusa. */
+export function lembrarCopia(historico: TreinoFeito[], copiaEm = 0, adiouEm = 0, agora = Date.now()): boolean {
+  return historico.length >= TREINOS_PARA_LEMBRAR && historico.some((t) => t.fimMs > copiaEm) &&
+    agora >= somarDias(Math.max(copiaEm, adiouEm), DIAS_ENTRE_COPIAS);
+}

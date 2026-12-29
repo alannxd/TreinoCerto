@@ -95,8 +95,12 @@ export function marcaDoTreino(s: Pick<Sessao, 'nome'>): string {
 
 export const corDaSessao = (s: Pick<Sessao, 'ordem'>) => ANILHAS[s.ordem % ANILHAS.length];
 
+/** "6 a 12", ou só "5" quando o número é fixo. */
+export const faixa = (e: Pick<ExercicioPrescrito, 'repMin' | 'repMax'>) =>
+  (e.repMin === e.repMax ? String(e.repMin) : `${e.repMin} a ${e.repMax}`);
+
 export const seriesEReps = (e: ExercicioPrescrito) =>
-  `${e.series} x ${e.repMin} a ${e.repMax}${e.unidade === 'segundos' ? ' s' : ''}`;
+  `${e.series} x ${faixa(e)}${e.unidade === 'segundos' ? ' s' : ''}`;
 
 /** 150 vira "2 min 30 s". */
 export function tempo(segundos: number): string {

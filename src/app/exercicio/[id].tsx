@@ -15,7 +15,7 @@ import { NOME_GRUPO } from '../../domain/science';
 import { comMaiuscula, dataMedia, haQuantoTempo, plural, serieEmTexto } from '../../ui/formatos';
 import { criarEstilos, useTema } from '../../ui/TemaContexto';
 import { coresDemo, espaco, raio } from '../../ui/tema';
-import { corDaSessao, partesDoNome, RESTRICOES, rotulo, tempo } from '../../ui/textos';
+import { corDaSessao, faixa, partesDoNome, RESTRICOES, rotulo, tempo } from '../../ui/textos';
 
 const VEZES_VISIVEIS = 3;
 
@@ -47,7 +47,7 @@ export default function TelaExercicio() {
   const dose: [string, string][] = prescrito
     ? [
         [String(prescrito.series), 'séries'],
-        [`${prescrito.repMin} a ${prescrito.repMax}`, prescrito.unidade === 'segundos' ? 'segundos' : 'repetições'],
+        [faixa(prescrito), prescrito.unidade === 'segundos' ? 'segundos' : 'repetições'],
         [tempo(prescrito.descansoSegundos), 'descanso'],
       ]
     : [];

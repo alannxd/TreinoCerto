@@ -14,6 +14,7 @@ import { EXERCICIOS_POR_ID } from '../data/exercises';
 import { anotarPeso, carregarDados, salvarDados } from '../data/storage';
 import { usaHalter } from '../domain/carga';
 import { exerciciosPermitidos, gerarPlano, nivelPor, validarPerfil } from '../domain/generator';
+import { montarPronto, planoProntoDe } from '../domain/prontos';
 import { montarSaude, respostasDe } from '../domain/saude';
 import type {
   Equipamento, Experiencia, GrupoMuscular, Nivel, Objetivo, Pausa, Perfil, Restricao, Sexo,
@@ -74,6 +75,11 @@ export default function TelaConfigurar() {
   const styles = useEstilos();
   const insets = useSafeAreaInsets();
   const [salvo] = useState(() => carregarDados()?.perfil);
+  const [pronto] = useState(() => {
+    const plano = carregarDados()?.plano;
+    return plano && planoProntoDe(plano);
+  });
+  const [manter, setManter] = useState(true);
   const [etapa, setEtapa] = useState(0);
   const [erro, setErro] = useState('');
   const [voltou, setVoltou] = useState(false);
@@ -150,7 +156,13 @@ export default function TelaConfigurar() {
         return;
       }
       const completo = { ...perfil, cargasConhecidas: lerCargas(cargas, paraCarga) };
-      salvarDados({ perfil: completo, plano: gerarPlano(completo) });
+      if (pronto && manter) {
+        const montado = montarPronto(pronto, completo);
+        if (!montado.ok) throw new Error(`${montado.motivo} Escolha um plano montado pelo app.`);
+        salvarDados({ perfil: { ...completo, diasPorSemana: pronto.dias }, plano: montado.valor });
+      } else {
+        salvarDados({ perfil: completo, plano: gerarPlano(completo) });
+      }
       if (completo.pesoKg !== salvo?.pesoKg) anotarPeso(completo.pesoKg);
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível gerar o treino.');
@@ -268,6 +280,16 @@ export default function TelaConfigurar() {
         {etapa === ULTIMA && (
           <>
             <Texto cor={cores.tintaSuave}>Tudo aqui é opcional. Se preferir, monte o treino direto.</Texto>
+            {pronto && (
+              <Opcoes
+                titulo="Qual plano você quer?" lista selecionados={[manter ? 'manter' : 'novo']}
+                opcoes={[
+                  { valor: 'manter', rotulo: `Continuar com ${pronto.nome}`, ajuda: `${pronto.dias} dias por semana, com o perfil atualizado` },
+                  { valor: 'novo', rotulo: 'Montado pelo app', ajuda: `${dias} dias por semana, com foco e complementos` },
+                ]}
+                aoTocar={(v) => setManter(v === 'manter')}
+              />
+            )}
             <Opcoes
               titulo={`Quer focar em alguma região? (até ${MAX_FOCOS})`}
               opcoes={GRUPOS} selecionados={prioridades} multipla

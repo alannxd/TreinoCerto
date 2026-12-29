@@ -10,11 +10,13 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Abertura } from '../components/Abertura';
 import { agendarLembretes } from '../data/avisos';
 import { iniciarOffline } from '../data/offline';
+import { carregarDados, salvarDados } from '../data/storage';
+import { planoComSumido, refazerPlano } from '../domain/prontos';
 import { TemaProvider, useTema } from '../ui/TemaContexto';
 import { fontes } from '../ui/tema';
 import { useTeclado } from '../ui/useTeclado';
@@ -26,7 +28,21 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 SplashScreen.preventAutoHideAsync();
 
+function repararPlano(): void {
+  try {
+    const dados = carregarDados();
+    if (dados && planoComSumido(dados.plano)) {
+      salvarDados({ ...dados, plano: refazerPlano(dados.plano, dados.perfil) });
+    }
+  } catch (e) {
+    // O app abre mesmo assim. As telas que não usam o plano continuam valendo.
+    console.warn('Plano:', e);
+  }
+}
+
 function Telas() {
+  // Antes de qualquer tela ler o plano.
+  useState(repararPlano);
   const { cores, escuro, ajustes } = useTema();
   const teclado = useTeclado();
 

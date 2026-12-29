@@ -113,7 +113,7 @@ export default function TelaFeito() {
           </Texto>
           <View style={styles.numeros}>
             {numeros.map(([valor, rotulo]) => (
-              <View key={rotulo} style={{ flex: 1 }}>
+              <View key={rotulo}>
                 <NumeroSobe valor={valor} cor={cor.texto} animar={!!novo} />
                 <Texto tipo="nota" cor={cor.texto}>{rotulo}</Texto>
               </View>
@@ -230,7 +230,7 @@ export default function TelaFeito() {
 const useEstilos = criarEstilos((cores) => StyleSheet.create({
   topo: { gap: espaco.p, padding: 20, paddingTop: espaco.p, overflow: 'hidden' },
   titulo: { fontSize: 58, lineHeight: 69 },
-  numeros: { flexDirection: 'row', gap: 12, marginVertical: 12 },
+  numeros: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginVertical: 12 },
   lista: { padding: espaco.m, gap: 10 },
   exercicio: { backgroundColor: cores.cartao, borderRadius: raio.m, padding: espaco.m, gap: espaco.pp },
   series: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.p, marginTop: espaco.pp },

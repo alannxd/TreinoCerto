@@ -90,7 +90,7 @@ export default function TelaPerfil() {
 
         <View style={styles.medidas}>
           {medidas.map(([valor, unidade]) => (
-            <View key={unidade} style={{ flex: 1 }}>
+            <View key={unidade}>
               <Texto tipo="destaque" cor="#FFFFFF">{valor}</Texto>
               <Texto tipo="nota" cor="#FFFFFF">{unidade}</Texto>
             </View>
@@ -172,7 +172,7 @@ export default function TelaPerfil() {
 
 const useEstilos = criarEstilos((cores) => StyleSheet.create({
   conteudo: { padding: espaco.m, paddingBottom: espaco.gg, gap: 12 },
-  medidas: { flexDirection: 'row', backgroundColor: cores.painel, borderRadius: raio.g, padding: 20, gap: 12 },
+  medidas: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: cores.painel, borderRadius: raio.g, padding: 20, gap: 12 },
   painel: { backgroundColor: cores.cartao, borderRadius: raio.g, paddingHorizontal: 20, paddingVertical: espaco.p },
   bloco: { backgroundColor: cores.cartao, borderRadius: raio.g, padding: 20, gap: 12 },
   atalho: {

@@ -368,3 +368,7 @@ export function refazerPlano(plano: PlanoTreino, perfil: Perfil): PlanoTreino {
   const montado = pronto && montarPronto(pronto, perfil);
   return montado?.ok ? montado.valor : gerarPlano(perfil);
 }
+
+/** Uma versão nova do app pode ter retirado um exercício. Aí o plano guardado é refeito com o mesmo perfil. */
+export const planoComSumido = (plano: PlanoTreino) =>
+  plano.sessoes.some((s) => s.exercicios.some((e) => !Object.hasOwn(EXERCICIOS_POR_ID, e.exercicioId)));

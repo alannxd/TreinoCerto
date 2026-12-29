@@ -1,7 +1,7 @@
 // Regras do treino ao vivo. Lógica pura: cada função devolve um novo estado.
 import { EXERCICIOS_POR_ID } from '../data/exercises';
-import { cargaInicial, type Montagem } from './carga';
-import { calcularVolume, exerciciosPermitidos, montarObservacoes } from './generator';
+import { cargaInicial, cargaParaFaixa, type Montagem } from './carga';
+import { calcularVolume, duracaoSegundos, exerciciosPermitidos, montarObservacoes } from './generator';
 import type {
   Esforco, Exercicio, ExercicioPrescrito, GrupoMuscular, Perfil, PlanoTreino, Sessao,
 } from './types';
@@ -19,6 +19,8 @@ export interface ExercicioNoTreino {
   series: SerieFeita[];
   /** Carga da próxima série. */
   cargaKg: number;
+  /** A faixa de repetições mudou desde a última vez, e a carga foi reduzida para ela. */
+  cargaReduzida?: boolean;
   /** Repetições da última vez, para já vir preenchido. */
   repsAnteriores: number[];
   /** 'dor': a pessoa parou por dor. 'protegido': mesma região de um exercício com dor. */
@@ -64,24 +66,38 @@ export const AVULSO = 'avulso';
 export const HORAS_PARA_PERGUNTAR = 4;
 
 /** Última vez que o exercício foi feito. O histórico vem do mais novo para o mais antigo. */
-export function ultimaVez(historico: TreinoFeito[], exercicioId: string): SerieFeita[] {
+function ultimoRegistro(historico: TreinoFeito[], exercicioId: string): ExercicioFeito | undefined {
   for (const t of historico) {
     const e = t.exercicios.find((x) => x.prescrito.exercicioId === exercicioId && x.series.length > 0);
-    if (e) return e.series;
+    if (e) return e;
   }
-  return [];
+  return undefined;
 }
+
+export const ultimaVez = (historico: TreinoFeito[], exercicioId: string): SerieFeita[] =>
+  ultimoRegistro(historico, exercicioId)?.series ?? [];
 
 export function prepararExercicio(
   prescrito: ExercicioPrescrito, historico: TreinoFeito[], perfil?: Perfil, montagem?: Montagem,
 ): ExercicioNoTreino {
-  const anteriores = ultimaVez(historico, prescrito.exercicioId);
+  const exercicio = EXERCICIOS_POR_ID[prescrito.exercicioId];
+  const antes = ultimoRegistro(historico, prescrito.exercicioId);
+  const ultima = antes?.series.at(-1);
+  if (!antes || !ultima) {
+    return { prescrito, series: [], cargaKg: cargaInicial(exercicio, prescrito, perfil, montagem), repsAnteriores: [] };
+  }
+  const { repMin, repMax, unidade } = prescrito;
+  if (repMin === antes.prescrito.repMin && repMax === antes.prescrito.repMax) {
+    return { prescrito, series: [], cargaKg: ultima.cargaKg, repsAnteriores: antes.series.map((s) => s.reps) };
+  }
+  // Mudou o objetivo ou o plano: a carga de 4 repetições não serve para 20.
+  const pedeMais = unidade === 'repeticoes' && ultima.cargaKg > 0 && ultima.reps > 0 && repMax > ultima.reps;
+  const cargaKg = pedeMais
+    ? cargaParaFaixa(exercicio, prescrito, { kg: ultima.cargaKg, reps: ultima.reps }, 1, montagem) : ultima.cargaKg;
   return {
-    prescrito,
-    series: [],
-    cargaKg: anteriores.at(-1)?.cargaKg ?? 
-      cargaInicial(EXERCICIOS_POR_ID[prescrito.exercicioId], prescrito, perfil, montagem),
-    repsAnteriores: anteriores.map((s) => s.reps),
+    prescrito, series: [], cargaKg,
+    ...(cargaKg < ultima.cargaKg ? { cargaReduzida: true } : {}),
+    repsAnteriores: antes.series.map((s) => Math.min(repMax, Math.max(repMin, s.reps))),
   };
 }
 
@@ -163,12 +179,14 @@ export function repsPadrao(e: ExercicioNoTreino): number {
   return e.repsAnteriores[e.series.length] ?? e.series.at(-1)?.reps ?? e.prescrito.repMin;
 }
 
+/** Depois disto, a pessoa esqueceu a série aberta: o tempo do relógio não vale como marca. */
+const MAXIMO_SEGUNDOS = 600;
+
 export function concluirSerie(t: TreinoEmAndamento, agora: number): TreinoEmAndamento {
   const e = t.exercicios[t.atual];
   if (t.serieInicioMs === null || terminado(e)) return t;
-  const reps = e.prescrito.unidade === 'segundos'
-    ? Math.max(1, Math.round((agora - t.serieInicioMs) / 1000))
-    : repsPadrao(e);
+  const segundos = Math.max(1, Math.round((agora - t.serieInicioMs) / 1000));
+  const reps = e.prescrito.unidade === 'segundos' && segundos <= MAXIMO_SEGUNDOS ? segundos : repsPadrao(e);
   const feito = trocarItem(t, t.atual, { series: [...e.series, { cargaKg: e.cargaKg, reps, em: agora }] });
   const novo = { ...feito, ultimo: t.atual, serieInicioMs: null };
   if (treinoCompleto(novo)) return { ...novo, descanso: null };
@@ -239,11 +257,13 @@ export function trocarNoTreino(t: TreinoEmAndamento, novo: ExercicioNoTreino): T
   const exercicios = [...t.exercicios];
   if (feitas === 0) {
     exercicios[t.atual] = substituto;
-    return { ...t, exercicios, serieInicioMs: null };
+    return { ...t, exercicios, ultimo: t.ultimo === t.atual ? null : t.ultimo, serieInicioMs: null };
   }
   exercicios[t.atual] = { ...antigo, prescrito: { ...antigo.prescrito, series: feitas } };
   exercicios.splice(t.atual + 1, 0, substituto);
-  return { ...t, exercicios, atual: t.atual + 1, serieInicioMs: null };
+  // Quem estava depois andou uma posição, e a última série feita precisa continuar no exercício certo.
+  const ultimo = t.ultimo !== null && t.ultimo > t.atual ? t.ultimo + 1 : t.ultimo;
+  return { ...t, exercicios, atual: t.atual + 1, ultimo, serieInicioMs: null };
 }
 
 /** Troca em todo o plano. Se o novo já está na sessão, o antigo só sai. */
@@ -256,7 +276,7 @@ export function trocarNoPlano(
     const exercicios = repetido
       ? s.exercicios.filter((e) => e.exercicioId !== antigoId)
       : s.exercicios.map((e) => (e.exercicioId === antigoId ? { ...novo, series: e.series } : e));
-    return { ...s, exercicios };
+    return { ...s, exercicios, duracaoEstimadaMin: Math.ceil(duracaoSegundos(exercicios) / 60) };
   });
   const volume = calcularVolume(sessoes);
   // Um plano pronto pode repetir os treinos na semana, e não usa foco nem complementos.
@@ -301,6 +321,14 @@ export function sugestoesDeTroca(
 
 export const exerciciosFeitos = (t: { exercicios: { series: SerieFeita[] }[] }) =>
   t.exercicios.filter((e) => e.series.length > 0).length;
+
+const ESQUECIDO_MS = 30 * 60000;
+
+/** Hora do fim. Se a pessoa só voltou ao app bem depois da última série, vale a hora da série. */
+export function fimDoTreino(t: TreinoEmAndamento, agora: number): number {
+  const ultima = Math.max(t.inicioMs, ...t.exercicios.flatMap((e) => e.series.map((s) => s.em)));
+  return agora - ultima > ESQUECIDO_MS ? ultima : agora;
+}
 
 const faltouSerie = (l: ExercicioFeito[]) => l.some((e) => e.series.length < e.prescrito.series);
 

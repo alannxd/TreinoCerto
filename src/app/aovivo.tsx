@@ -34,7 +34,7 @@ import { situacaoSaude } from '../domain/saude';
 import { NOME_GRUPO } from '../domain/science';
 import {
   ajustarDescanso, avaliarSerie, concluirSerie, corrigirReps, corrigirSerie, definirCarga, desfazerSerie, encerrarDescanso, exerciciosFeitos,
-  finalizarTreino, gruposComDor, iniciarSerie, irPara, marcarDor, prepararExercicio, sugestoesDeTroca, terminado, treinoCompleto, ultimaVez,
+  fimDoTreino, finalizarTreino, gruposComDor, iniciarSerie, irPara, marcarDor, prepararExercicio, sugestoesDeTroca, terminado, treinoCompleto, ultimaVez,
   trocarNoPlano, trocarNoTreino, type ExercicioNoTreino, type TreinoEmAndamento,
 } from '../domain/treino';
 import type { Exercicio } from '../domain/types';
@@ -49,7 +49,7 @@ import { corDaSessao, ESFORCOS, partesDoNome, seriesEReps } from '../ui/textos';
 const ALTURA_PROGRESSO = 30;
 const TOQUE_DUPLO_MS = 600;
 
-type Painel = 'lista' | 'trocar' | 'dor' | 'finalizar' | 'ajuda' | 'serie' | null;
+type Painel = 'erro' | 'lista' | 'trocar' | 'dor' | 'finalizar' | 'ajuda' | 'serie' | null;
 
 function situacao(e: ExercicioNoTreino): string {
   if (e.parada === 'dor') return 'Parado por dor';
@@ -84,11 +84,16 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
   const encerrado = useRef(false);
 
   /** Toda mudança é salva na hora: se o app fechar, o treino continua de onde parou. */
-  const mudar = (novo: TreinoEmAndamento) => {
+  const mudar = useCallback((novo: TreinoEmAndamento) => {
     const datado = { ...novo, atualizadoMs: Date.now() };
-    salvarAndamento(datado);
     setT(datado);
-  };
+    try {
+      salvarAndamento(datado);
+    } catch {
+      // Sem espaço, o treino segue na tela, e a pessoa fica sabendo.
+      setPainel('erro');
+    }
+  }, []);
 
   const atual = t.exercicios[t.atual];
   const exercicio = EXERCICIOS_POR_ID[atual.prescrito.exercicioId];
@@ -116,12 +121,10 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
       // Se o app voltou bem depois do fim, a notificação já avisou.
       if (passou < 2000) vibrarFim();
       acabouSozinho.current = true;
-      const novo = { ...encerrarDescanso(t), atualizadoMs: Date.now() };
-      salvarAndamento(novo);
-      setT(novo);
+      mudar(encerrarDescanso(t));
     }, 200);
     return () => clearInterval(id);
-  }, [ateMs, t]);
+  }, [ateMs, t, mudar]);
 
   const fechar = () => {
     setPainel(null);
@@ -138,8 +141,14 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
     // Um toque duplo não pode finalizar duas vezes.
     if (encerrado.current) return;
     encerrado.current = true;
-    const feito = finalizarTreino(t, Date.now());
-    salvarTreino(feito);
+    const feito = finalizarTreino(t, fimDoTreino(t, Date.now()));
+    try {
+      salvarTreino(feito);
+    } catch {
+      encerrado.current = false;
+      setPainel('erro');
+      return;
+    }
     descartarAndamento();
     cancelarAviso();
     fechar();
@@ -451,6 +460,11 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
                 <Animated.View key="preparar" entering={FadeIn.duration(220)} style={[styles.acimaDoBotao, { gap: 10 }]}>
                   {atual.series.length === 0 ? sugestaoInicial : sugestaoProxima}
                   {passadorCarga('Carga')}
+                  {atual.series.length === 0 && atual.cargaReduzida && (
+                    <Texto tipo="nota" cor={cores.tintaSuave} style={styles.centralizado}>
+                      Agora são mais repetições, então a carga começa menor que a da última vez.
+                    </Texto>
+                  )}
                   {atual.series.length === 0 && atual.repsAnteriores.length === 0 && (
                     <Texto tipo="nota" cor={cores.tintaSuave} style={styles.centralizado}>
                       Primeira vez aqui? Comece leve e aumente aos poucos.
@@ -509,6 +523,17 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
         {feitos > 0 && <Botao titulo="Finalizar" icone="certo" onPress={finalizar} />}
         <Botao titulo="Continuar treinando" secundario onPress={fechar} />
         {feitos === 0 && <Botao titulo="Descartar treino" secundario onPress={descartar} />}
+      </Folha>
+
+      <Folha aberta={painel === 'erro'} titulo="Não deu para salvar" aoFechar={fechar}>
+        <Texto>
+          O aparelho pode estar sem espaço. Não feche o app: libere espaço, volte aqui e continue. O que está na tela ainda
+          não foi guardado.
+        </Texto>
+        <Botao titulo="Tentar de novo" onPress={() => {
+          fechar();
+          mudar(t);
+        }} />
       </Folha>
 
       <Folha aberta={painel === 'dor'} titulo="Sentiu dor?" aoFechar={fechar}>

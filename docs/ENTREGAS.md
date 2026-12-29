@@ -33,6 +33,23 @@ TreinoCerto é MIT: **nenhum código, texto, imagem ou animação dele pode entr
 Ideias que ficaram para depois: aquecimento sugerido, séries combinadas (bi-set), exercícios criados pela pessoa, meta de
 peso, mapa de calor do ano e importar treinos de outros apps.
 
+## Entrega 9: revisão geral
+
+Revisão de todas as telas (320 e 390 px, claro e escuro, sem internet, dados cortados) na versão web, e das regras com toques ao acaso.
+
+- **Correção na série certa:** depois de uma dor ou troca, a correção de repetições podia cair em outro exercício.
+- **Mudança de faixa de repetições:** quem sai de 4 e vai para 20 repetições começa com carga menor, pela mesma conta da
+  primeira carga. O app nunca sobe a carga por conta própria.
+- **Relógio esquecido:** série por tempo acima de 10 minutos usa a meta, e treino esquecido por mais de 30 minutos termina
+  na última série. Os dois limites são margens práticas.
+- **Sem espaço no aparelho:** o app avisa e deixa tentar de novo, em vez de quebrar.
+- **Editar o perfil** pergunta antes de trocar um plano pronto. Trocar um exercício recalcula o tempo do treino.
+- **Lembrete de cópia:** com 8 treinos ou mais e um mês sem cópia. "Agora não" adia por um mês.
+- Plano guardado com exercício retirado do app é refeito ao abrir.
+- A publicação passou a rodar também o lint.
+
+Falta conferir em um Android de verdade: teclado, avisos, botão voltar e fonte grande.
+
 ## Entrega 7: código aberto e versão web
 
 **Código**

@@ -18,7 +18,7 @@ import { Toque } from '../../components/Toque';
 import { descartarAndamento, salvarDados, salvarTreino } from '../../data/storage';
 import { useAndamento, useDadosEditaveis, useHistorico } from '../../data/useDados';
 import { gerarPlano } from '../../domain/generator';
-import { sugerirDias } from '../../domain/progresso';
+import { lembrarCopia, sugerirDias } from '../../domain/progresso';
 import { NOME_GRUPO, VOLUME_SEMANAL_ALVO } from '../../domain/science';
 import {
   exerciciosFeitos, finalizarTreino, HORAS_PARA_PERGUNTAR, proximaSessao, ultimoFeito,
@@ -29,7 +29,7 @@ import { entrar } from '../../ui/movimento';
 import { abrirTela } from '../../ui/navegar';
 import { criarEstilos, useTema } from '../../ui/TemaContexto';
 import { espaco, fontes, raio } from '../../ui/tema';
-import { corDaSessao, marcaDoTreino, partesDoNome } from '../../ui/textos';
+import { AQUI, corDaSessao, marcaDoTreino, partesDoNome } from '../../ui/textos';
 
 const abrir = (s: Sessao) => abrirTela({ pathname: '/treino/[id]', params: { id: s.id } });
 
@@ -138,6 +138,15 @@ export default function TelaHoje() {
               <Texto tipo="nota" cor={cores.tintaSuave}>
                 Refazer começa um plano novo no Treino A. Seu histórico e suas cargas continuam.
               </Texto>
+            </Animated.View>
+          )}
+
+          {!novosDias && lembrarCopia(historico, ajustes.ultimaCopiaEm, ajustes.adiouCopiaEm) && (
+            <Animated.View entering={entrar(0)} style={styles.ajuste}>
+              <Texto tipo="titulo">Guarde os seus {historico.length} treinos</Texto>
+              <Texto>Eles existem só {AQUI}. Uma cópia de segurança leva um minuto e evita perder tudo.</Texto>
+              <Botao titulo="Fazer cópia" onPress={() => abrirTela('/copia')} />
+              <Botao titulo="Agora não" secundario onPress={() => mudarAjustes({ adiouCopiaEm: Date.now() })} />
             </Animated.View>
           )}
 

@@ -82,18 +82,25 @@ export const forcaEstimada = (kg: number, reps: number) => kg * (1 + reps / 30);
 // Margens de segurança práticas, não valores de estudo.
 const FATOR_PAUSA: Record<Pausa, number> = { treinando: 1, ate_1_mes: 0.9, de_1_a_6_meses: 0.8, mais_6_meses: 0.6 };
 
+/** Carga para a faixa de repetições pedida, a partir de uma série conhecida. Nunca passa da carga da série. */
+export function cargaParaFaixa(
+  e: Exercicio, p: ExercicioPrescrito, serie: { kg: number; reps: number }, fator = 1, m: Montagem = MONTAGEM_PADRAO,
+): number {
+  const alvo = forcaEstimada(serie.kg, serie.reps) / (1 + (p.repMax + p.rirAlvo) / 30);
+  const segura = Math.min(alvo, serie.kg) * fator;
+  const passo = passoDeCarga(e, m);
+  // Na barra, as anilhas somam a partir do peso dela.
+  if (usaBarraOlimpica(e) && segura >= m.barraKg) return m.barraKg + paraBaixo(segura - m.barraKg, passo);
+  return paraBaixo(segura, passo);
+}
+
 /** Primeira carga, a partir do que a pessoa informou no cadastro. Zero quando não sabemos. */
 export function cargaInicial(
   e: Exercicio, p: ExercicioPrescrito, perfil?: Perfil, m: Montagem = MONTAGEM_PADRAO,
 ): number {
   const conhecida = perfil?.cargasConhecidas?.[e.id];
   if (!conhecida || p.unidade === 'segundos') return 0;
-  const alvo = forcaEstimada(conhecida.kg, conhecida.reps) / (1 + (p.repMax + p.rirAlvo) / 30);
-  const segura = Math.min(alvo, conhecida.kg) * FATOR_PAUSA[perfil.pausa ?? 'treinando'];
-  const passo = passoDeCarga(e, m);
-  // Na barra, as anilhas somam a partir do peso dela.
-  if (usaBarraOlimpica(e) && segura >= m.barraKg) return m.barraKg + paraBaixo(segura - m.barraKg, passo);
-  return paraBaixo(segura, passo);
+  return cargaParaFaixa(e, p, conhecida, FATOR_PAUSA[perfil.pausa ?? 'treinando'], m);
 }
 
 const media = (l: number[]) => l.reduce((a, b) => a + b, 0) / l.length;
