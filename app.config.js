@@ -1,11 +1,16 @@
-// O app é descrito em app.json. Com TREINOCERTO_TESTE=1 sai uma versão de teste, com outro nome e outro
-// identificador: ela instala ao lado do app oficial, sem tocar nos dados dele.
+// O app.json vale para tudo, com duas exceções:
+// - a versão web publicada mora em uma subpasta, indicada por scripts/web.mjs em TREINOCERTO_BASE;
+// - com TREINOCERTO_TESTE=1 sai o APK de teste, com outro nome e outro identificador: ele instala ao lado do app
+//   oficial, sem tocar nos dados dele.
 module.exports = ({ config }) => {
-  if (process.env.TREINOCERTO_TESTE !== '1') return config;
-  return {
-    ...config,
-    name: 'TreinoCerto Teste',
-    scheme: 'treinocertoteste',
-    android: { ...config.android, package: 'app.treinocerto.teste' },
-  };
+  const { TREINOCERTO_BASE: base, TREINOCERTO_TESTE: teste } = process.env;
+  let final = config;
+  if (base) final = { ...final, experiments: { ...final.experiments, baseUrl: base } };
+  if (teste === '1') {
+    final = {
+      ...final, name: 'TreinoCerto Teste', scheme: 'treinocertoteste',
+      android: { ...final.android, package: 'app.treinocerto.teste' },
+    };
+  }
+  return final;
 };
