@@ -48,6 +48,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/abducao_deitado_mini.webp'),
     video: require('../../assets/demos/abducao_deitado.mp4'),
   },
+  abducao_em_pe: {
+    capa: require('../../assets/demos/abducao_em_pe.webp'),
+    mini: require('../../assets/demos/abducao_em_pe_mini.webp'),
+    video: require('../../assets/demos/abducao_em_pe.mp4'),
+  },
   abducao_quatro_apoios: {
     capa: require('../../assets/demos/abducao_quatro_apoios.webp'),
     mini: require('../../assets/demos/abducao_quatro_apoios_mini.webp'),
@@ -658,6 +663,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/remada_curvada_halter_mini.webp'),
     video: require('../../assets/demos/remada_curvada_halter.mp4'),
   },
+  remada_curvada_supinada: {
+    capa: require('../../assets/demos/remada_curvada_supinada.webp'),
+    mini: require('../../assets/demos/remada_curvada_supinada_mini.webp'),
+    video: require('../../assets/demos/remada_curvada_supinada.mp4'),
+  },
   remada_halter: {
     capa: require('../../assets/demos/remada_halter.webp'),
     mini: require('../../assets/demos/remada_halter_mini.webp'),
@@ -673,10 +683,20 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/remada_maquina_mini.webp'),
     video: require('../../assets/demos/remada_maquina.mp4'),
   },
+  remada_sentada_aberta: {
+    capa: require('../../assets/demos/remada_sentada_aberta.webp'),
+    mini: require('../../assets/demos/remada_sentada_aberta_mini.webp'),
+    video: require('../../assets/demos/remada_sentada_aberta.mp4'),
+  },
   remada_sentada_cabo: {
     capa: require('../../assets/demos/remada_sentada_cabo.webp'),
     mini: require('../../assets/demos/remada_sentada_cabo_mini.webp'),
     video: require('../../assets/demos/remada_sentada_cabo.mp4'),
+  },
+  remada_smith: {
+    capa: require('../../assets/demos/remada_smith.webp'),
+    mini: require('../../assets/demos/remada_smith_mini.webp'),
+    video: require('../../assets/demos/remada_smith.mp4'),
   },
   remada_unilateral_cabo: {
     capa: require('../../assets/demos/remada_unilateral_cabo.webp'),
@@ -708,6 +728,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/rosca_direta_barra_mini.webp'),
     video: require('../../assets/demos/rosca_direta_barra.mp4'),
   },
+  rosca_direta_halter: {
+    capa: require('../../assets/demos/rosca_direta_halter.webp'),
+    mini: require('../../assets/demos/rosca_direta_halter_mini.webp'),
+    video: require('../../assets/demos/rosca_direta_halter.mp4'),
+  },
   rosca_inclinada_halter: {
     capa: require('../../assets/demos/rosca_inclinada_halter.webp'),
     mini: require('../../assets/demos/rosca_inclinada_halter_mini.webp'),
@@ -718,10 +743,25 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/rosca_inversa_mini.webp'),
     video: require('../../assets/demos/rosca_inversa.mp4'),
   },
+  rosca_inversa_cabo: {
+    capa: require('../../assets/demos/rosca_inversa_cabo.webp'),
+    mini: require('../../assets/demos/rosca_inversa_cabo_mini.webp'),
+    video: require('../../assets/demos/rosca_inversa_cabo.mp4'),
+  },
   rosca_martelo: {
     capa: require('../../assets/demos/rosca_martelo.webp'),
     mini: require('../../assets/demos/rosca_martelo_mini.webp'),
     video: require('../../assets/demos/rosca_martelo.mp4'),
+  },
+  rosca_martelo_cruzada: {
+    capa: require('../../assets/demos/rosca_martelo_cruzada.webp'),
+    mini: require('../../assets/demos/rosca_martelo_cruzada_mini.webp'),
+    video: require('../../assets/demos/rosca_martelo_cruzada.mp4'),
+  },
+  rosca_polia_alta: {
+    capa: require('../../assets/demos/rosca_polia_alta.webp'),
+    mini: require('../../assets/demos/rosca_polia_alta_mini.webp'),
+    video: require('../../assets/demos/rosca_polia_alta.mp4'),
   },
   rosca_punho: {
     capa: require('../../assets/demos/rosca_punho.webp'),
@@ -738,10 +778,30 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/rosca_punho_inversa_mini.webp'),
     video: require('../../assets/demos/rosca_punho_inversa.mp4'),
   },
+  rosca_scott_barra: {
+    capa: require('../../assets/demos/rosca_scott_barra.webp'),
+    mini: require('../../assets/demos/rosca_scott_barra_mini.webp'),
+    video: require('../../assets/demos/rosca_scott_barra.mp4'),
+  },
+  rosca_scott_halter: {
+    capa: require('../../assets/demos/rosca_scott_halter.webp'),
+    mini: require('../../assets/demos/rosca_scott_halter_mini.webp'),
+    video: require('../../assets/demos/rosca_scott_halter.mp4'),
+  },
   rosca_scott_maquina: {
     capa: require('../../assets/demos/rosca_scott_maquina.webp'),
     mini: require('../../assets/demos/rosca_scott_maquina_mini.webp'),
     video: require('../../assets/demos/rosca_scott_maquina.mp4'),
+  },
+  rosca_unilateral_cabo: {
+    capa: require('../../assets/demos/rosca_unilateral_cabo.webp'),
+    mini: require('../../assets/demos/rosca_unilateral_cabo_mini.webp'),
+    video: require('../../assets/demos/rosca_unilateral_cabo.mp4'),
+  },
+  rotacao_cabo: {
+    capa: require('../../assets/demos/rotacao_cabo.webp'),
+    mini: require('../../assets/demos/rotacao_cabo_mini.webp'),
+    video: require('../../assets/demos/rotacao_cabo.mp4'),
   },
   rotacao_tronco_maquina: {
     capa: require('../../assets/demos/rotacao_tronco_maquina.webp'),
@@ -758,6 +818,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/stiff_halter_mini.webp'),
     video: require('../../assets/demos/stiff_halter.mp4'),
   },
+  stiff_smith: {
+    capa: require('../../assets/demos/stiff_smith.webp'),
+    mini: require('../../assets/demos/stiff_smith_mini.webp'),
+    video: require('../../assets/demos/stiff_smith.mp4'),
+  },
   stiff_unilateral_halter: {
     capa: require('../../assets/demos/stiff_unilateral_halter.webp'),
     mini: require('../../assets/demos/stiff_unilateral_halter_mini.webp'),
@@ -768,6 +833,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/subida_banco_mini.webp'),
     video: require('../../assets/demos/subida_banco.mp4'),
   },
+  subida_banco_corporal: {
+    capa: require('../../assets/demos/subida_banco_corporal.webp'),
+    mini: require('../../assets/demos/subida_banco_corporal_mini.webp'),
+    video: require('../../assets/demos/subida_banco_corporal.mp4'),
+  },
   superman: {
     capa: require('../../assets/demos/superman.webp'),
     mini: require('../../assets/demos/superman_mini.webp'),
@@ -777,6 +847,11 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/supino_declinado_barra.webp'),
     mini: require('../../assets/demos/supino_declinado_barra_mini.webp'),
     video: require('../../assets/demos/supino_declinado_barra.mp4'),
+  },
+  supino_declinado_halter: {
+    capa: require('../../assets/demos/supino_declinado_halter.webp'),
+    mini: require('../../assets/demos/supino_declinado_halter_mini.webp'),
+    video: require('../../assets/demos/supino_declinado_halter.mp4'),
   },
   supino_fechado: {
     capa: require('../../assets/demos/supino_fechado.webp'),
@@ -807,6 +882,11 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/supino_maquina.webp'),
     mini: require('../../assets/demos/supino_maquina_mini.webp'),
     video: require('../../assets/demos/supino_maquina.mp4'),
+  },
+  supino_neutro_halter: {
+    capa: require('../../assets/demos/supino_neutro_halter.webp'),
+    mini: require('../../assets/demos/supino_neutro_halter_mini.webp'),
+    video: require('../../assets/demos/supino_neutro_halter.mp4'),
   },
   supino_reto_barra: {
     capa: require('../../assets/demos/supino_reto_barra.webp'),
@@ -842,6 +922,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/triceps_cabo_cabeca_mini.webp'),
     video: require('../../assets/demos/triceps_cabo_cabeca.mp4'),
   },
+  triceps_coice_cabo: {
+    capa: require('../../assets/demos/triceps_coice_cabo.webp'),
+    mini: require('../../assets/demos/triceps_coice_cabo_mini.webp'),
+    video: require('../../assets/demos/triceps_coice_cabo.mp4'),
+  },
   triceps_coice_halter: {
     capa: require('../../assets/demos/triceps_coice_halter.webp'),
     mini: require('../../assets/demos/triceps_coice_halter_mini.webp'),
@@ -851,6 +936,11 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/triceps_corda.webp'),
     mini: require('../../assets/demos/triceps_corda_mini.webp'),
     video: require('../../assets/demos/triceps_corda.mp4'),
+  },
+  triceps_frances_barra: {
+    capa: require('../../assets/demos/triceps_frances_barra.webp'),
+    mini: require('../../assets/demos/triceps_frances_barra_mini.webp'),
+    video: require('../../assets/demos/triceps_frances_barra.mp4'),
   },
   triceps_frances_halter: {
     capa: require('../../assets/demos/triceps_frances_halter.webp'),
