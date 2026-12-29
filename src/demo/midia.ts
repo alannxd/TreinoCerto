@@ -366,6 +366,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/encolhimento_halter_mini.webp'),
     video: require('../../assets/demos/encolhimento_halter.mp4'),
   },
+  encolhimento_smith: {
+    capa: require('../../assets/demos/encolhimento_smith.webp'),
+    mini: require('../../assets/demos/encolhimento_smith_mini.webp'),
+    video: require('../../assets/demos/encolhimento_smith.mp4'),
+  },
   escalador: {
     capa: require('../../assets/demos/escalador.webp'),
     mini: require('../../assets/demos/escalador_mini.webp'),
@@ -376,15 +381,30 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/extensao_lombar_mini.webp'),
     video: require('../../assets/demos/extensao_lombar.mp4'),
   },
+  extensora_unilateral: {
+    capa: require('../../assets/demos/extensora_unilateral.webp'),
+    mini: require('../../assets/demos/extensora_unilateral_mini.webp'),
+    video: require('../../assets/demos/extensora_unilateral.mp4'),
+  },
   face_pull: {
     capa: require('../../assets/demos/face_pull.webp'),
     mini: require('../../assets/demos/face_pull_mini.webp'),
     video: require('../../assets/demos/face_pull.mp4'),
   },
+  flexao_aberta: {
+    capa: require('../../assets/demos/flexao_aberta.webp'),
+    mini: require('../../assets/demos/flexao_aberta_mini.webp'),
+    video: require('../../assets/demos/flexao_aberta.mp4'),
+  },
   flexao_bracos: {
     capa: require('../../assets/demos/flexao_bracos.webp'),
     mini: require('../../assets/demos/flexao_bracos_mini.webp'),
     video: require('../../assets/demos/flexao_bracos.mp4'),
+  },
+  flexao_declinada: {
+    capa: require('../../assets/demos/flexao_declinada.webp'),
+    mini: require('../../assets/demos/flexao_declinada_mini.webp'),
+    video: require('../../assets/demos/flexao_declinada.mp4'),
   },
   flexao_fechada: {
     capa: require('../../assets/demos/flexao_fechada.webp'),
@@ -436,6 +456,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/hack_maquina_mini.webp'),
     video: require('../../assets/demos/hack_maquina.mp4'),
   },
+  inclinacao_lateral_halter: {
+    capa: require('../../assets/demos/inclinacao_lateral_halter.webp'),
+    mini: require('../../assets/demos/inclinacao_lateral_halter_mini.webp'),
+    video: require('../../assets/demos/inclinacao_lateral_halter.mp4'),
+  },
   leg_press: {
     capa: require('../../assets/demos/leg_press.webp'),
     mini: require('../../assets/demos/leg_press_mini.webp'),
@@ -471,6 +496,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/mesa_flexora_mini.webp'),
     video: require('../../assets/demos/mesa_flexora.mp4'),
   },
+  mesa_flexora_unilateral: {
+    capa: require('../../assets/demos/mesa_flexora_unilateral.webp'),
+    mini: require('../../assets/demos/mesa_flexora_unilateral_mini.webp'),
+    video: require('../../assets/demos/mesa_flexora_unilateral.mp4'),
+  },
   pallof: {
     capa: require('../../assets/demos/pallof.webp'),
     mini: require('../../assets/demos/pallof_mini.webp'),
@@ -480,6 +510,11 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/panturrilha_em_pe.webp'),
     mini: require('../../assets/demos/panturrilha_em_pe_mini.webp'),
     video: require('../../assets/demos/panturrilha_em_pe.mp4'),
+  },
+  panturrilha_halter: {
+    capa: require('../../assets/demos/panturrilha_halter.webp'),
+    mini: require('../../assets/demos/panturrilha_halter_mini.webp'),
+    video: require('../../assets/demos/panturrilha_halter.mp4'),
   },
   panturrilha_leg_press: {
     capa: require('../../assets/demos/panturrilha_leg_press.webp'),
@@ -516,6 +551,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/paralelas_assistida_mini.webp'),
     video: require('../../assets/demos/paralelas_assistida.mp4'),
   },
+  paralelas_peito: {
+    capa: require('../../assets/demos/paralelas_peito.webp'),
+    mini: require('../../assets/demos/paralelas_peito_mini.webp'),
+    video: require('../../assets/demos/paralelas_peito.mp4'),
+  },
   perdigueiro: {
     capa: require('../../assets/demos/perdigueiro.webp'),
     mini: require('../../assets/demos/perdigueiro_mini.webp'),
@@ -548,6 +588,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/pulldown_braco_reto_mini.webp'),
     video: require('../../assets/demos/pulldown_braco_reto.mp4'),
   },
+  pulldown_corda: {
+    capa: require('../../assets/demos/pulldown_corda.webp'),
+    mini: require('../../assets/demos/pulldown_corda_mini.webp'),
+    video: require('../../assets/demos/pulldown_corda.mp4'),
+  },
   pullover_halter: {
     capa: require('../../assets/demos/pullover_halter.webp'),
     mini: require('../../assets/demos/pullover_halter_mini.webp'),
@@ -577,6 +622,16 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/puxada_triangulo.webp'),
     mini: require('../../assets/demos/puxada_triangulo_mini.webp'),
     video: require('../../assets/demos/puxada_triangulo.mp4'),
+  },
+  puxada_unilateral: {
+    capa: require('../../assets/demos/puxada_unilateral.webp'),
+    mini: require('../../assets/demos/puxada_unilateral_mini.webp'),
+    video: require('../../assets/demos/puxada_unilateral.mp4'),
+  },
+  remada_alta_barra: {
+    capa: require('../../assets/demos/remada_alta_barra.webp'),
+    mini: require('../../assets/demos/remada_alta_barra_mini.webp'),
+    video: require('../../assets/demos/remada_alta_barra.mp4'),
   },
   remada_apoiada_halter: {
     capa: require('../../assets/demos/remada_apoiada_halter.webp'),
