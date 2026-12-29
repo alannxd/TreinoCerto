@@ -6,6 +6,14 @@ npm run apk
 
 O arquivo sai em `saida/TreinoCerto-<versão>.apk`.
 
+## Versão de teste
+```
+npm run apk -- --teste
+```
+
+Gera o app "TreinoCerto Teste", com outro identificador. Ele instala ao lado do app oficial, sem mexer nos dados dele, e
+não precisa da chave. É só para experimentar antes de publicar: nunca distribua este arquivo.
+
 ## O que precisa
 - JDK 21, com `JAVA_HOME` apontando para ele.
 - Android SDK em `C:\Android\Sdk`, ou em outra pasta indicada por `ANDROID_HOME`. Pacotes: `platforms;android-37.0`,
