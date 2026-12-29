@@ -12,13 +12,19 @@ const PERFIL: Perfil = {
 };
 const idsDo = (p: Perfil) => gerarPlano(p).sessoes.flatMap((s) => s.exercicios.map((e) => e.exercicioId));
 
-test('o banco tem 140 exercícios ou mais, com nomes únicos e todos os grupos', () => {
-  assert.ok(EXERCICIOS.length >= 140);
+test('o banco tem 195 exercícios ou mais, com nomes únicos e todos os grupos', () => {
+  assert.ok(EXERCICIOS.length >= 195);
   assert.equal(new Set(EXERCICIOS.map((e) => e.nome)).size, EXERCICIOS.length);
   for (const g of [...GRUPOS_PRINCIPAIS, ...COMPLEMENTARES]) {
     assert.ok(EXERCICIOS.filter((e) => e.grupoPrimario === g).length >= 2, g);
   }
   assert.ok(EXERCICIOS.some((e) => e.regiao === 'Parte de trás do ombro'));
+});
+
+test('empurrar com peso composto nunca entra para quem tem dor no ombro', () => {
+  for (const e of EXERCICIOS) {
+    if (e.composto && e.padrao === 'empurrar_horizontal') assert.ok(e.contraindicacoes.includes('ombro'), e.id);
+  }
 });
 
 test('exercício só de academia usa um aparelho da lista, e halter não depende de aparelho', () => {

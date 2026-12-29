@@ -127,7 +127,7 @@ const PESO_DO_FOCO = 1.5;
 /** Exigem muito da lombar: o gerador evita dois no mesmo treino. */
 export const PESADOS_PARA_LOMBAR = [
   'agachamento_livre', 'levantamento_terra', 'remada_curvada_barra', 'remada_curvada_halter', 'remada_cavalinho', 'stiff_barra',
-  'terra_sumo', 'agachamento_frontal',
+  'terra_sumo', 'agachamento_frontal', 'remada_curvada_supinada', 'remada_smith', 'stiff_smith', 'bom_dia_barra',
 ];
 
 /** Complementos: poucas séries, até 2 dias, junto de músculos que já trabalham com eles. Escolha prática. */

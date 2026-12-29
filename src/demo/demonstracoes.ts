@@ -1274,4 +1274,502 @@ export const DEMONSTRACOES: Record<string, Demonstracao> = {
       'Desça devagar, sem balançar.',
     ],
   },
+  supino_declinado_halter: {
+    idaComForca: false,
+    fases: ['Desça os halteres', 'Empurre para cima'],
+    passos: [
+      'Prenda os pés no apoio e deite com os halteres acima do peito.',
+      'Desça devagar até a parte baixa do peito.',
+      'Empurre para cima sem bater um halter no outro.',
+    ],
+  },
+  supino_neutro_halter: {
+    idaComForca: false,
+    fases: ['Desça os halteres', 'Empurre para cima'],
+    passos: [
+      'Deite com as palmas viradas uma para a outra.',
+      'Desça com os cotovelos perto do tronco.',
+      'Empurre até quase esticar os braços.',
+    ],
+  },
+  crossover_medio: {
+    idaComForca: true,
+    fases: ['Junte as mãos', 'Abra devagar'],
+    passos: [
+      'Ajuste as polias na altura do peito e dê um passo à frente.',
+      'Junte as mãos na frente do peito, em arco.',
+      'Abra devagar até sentir o peito alongar, sem forçar.',
+    ],
+  },
+  flexao_aberta: {
+    idaComForca: false,
+    fases: ['Desça o corpo', 'Empurre o chão'],
+    passos: [
+      'Apoie as mãos bem mais abertas que os ombros.',
+      'Desça com o corpo reto até o peito chegar perto do chão.',
+      'Empurre o chão até esticar os braços.',
+    ],
+  },
+  flexao_declinada: {
+    idaComForca: false,
+    fases: ['Desça o corpo', 'Empurre o chão'],
+    passos: [
+      'Apoie os pés em um banco firme e as mãos no chão.',
+      'Desça com o corpo reto até o rosto chegar perto do chão.',
+      'Empurre o chão sem deixar o quadril cair.',
+    ],
+  },
+  paralelas_peito: {
+    idaComForca: false,
+    fases: ['Desça inclinado', 'Empurre as barras'],
+    passos: [
+      'Segure as barras e incline o tronco para a frente.',
+      'Desça devagar, com os cotovelos um pouco abertos.',
+      'Empurre as barras até quase esticar os braços.',
+    ],
+  },
+  remada_curvada_supinada: {
+    idaComForca: true,
+    fases: ['Puxe até a barriga', 'Desça devagar'],
+    passos: [
+      'Segure a barra com as palmas para a frente e incline o tronco.',
+      'Puxe até a barriga, com os cotovelos perto do corpo.',
+      'Desça devagar, com as costas retas.',
+    ],
+  },
+  remada_smith: {
+    idaComForca: true,
+    fases: ['Puxe até a barriga', 'Desça devagar'],
+    passos: [
+      'Destrave a barra e incline o tronco com as costas retas.',
+      'Puxe até a barriga, juntando as escápulas.',
+      'Desça devagar. No fim, trave a barra nos ganchos.',
+    ],
+  },
+  remada_sentada_aberta: {
+    idaComForca: true,
+    fases: ['Puxe até o peito', 'Volte devagar'],
+    passos: [
+      'Sente com os joelhos levemente dobrados e segure a barra aberta.',
+      'Puxe até o peito, com os cotovelos para fora.',
+      'Volte devagar, sem curvar as costas.',
+    ],
+  },
+  puxada_unilateral: {
+    idaComForca: true,
+    fases: ['Puxe até o ombro', 'Suba devagar'],
+    passos: [
+      'Sente, prenda as coxas e segure o pegador com uma mão.',
+      'Puxe levando o cotovelo na direção do quadril.',
+      'Suba devagar. Depois troque de braço.',
+    ],
+  },
+  pulldown_corda: {
+    idaComForca: true,
+    fases: ['Leve até as coxas', 'Suba devagar'],
+    passos: [
+      'Segure a corda acima da cabeça e incline um pouco o tronco.',
+      'Leve a corda até as coxas, com os braços quase retos.',
+      'Suba devagar até a altura da testa.',
+    ],
+  },
+  desenvolvimento_halter_em_pe: {
+    idaComForca: true,
+    fases: ['Empurre para cima', 'Desça até os ombros'],
+    passos: [
+      'Fique em pé com os halteres na altura dos ombros.',
+      'Empurre para cima sem arquear as costas.',
+      'Desça devagar até a altura dos ombros.',
+    ],
+  },
+  elevacao_lateral_sentado: {
+    idaComForca: true,
+    fases: ['Suba os braços', 'Desça devagar'],
+    passos: [
+      'Sente na ponta do banco com um halter em cada mão.',
+      'Suba os braços pelos lados até a altura dos ombros.',
+      'Desça devagar, sem encostar no banco.',
+    ],
+  },
+  elevacao_frontal_anilha: {
+    idaComForca: true,
+    fases: ['Suba a anilha', 'Desça devagar'],
+    passos: [
+      'Segure a anilha pelos lados, na frente das coxas.',
+      'Suba com os braços quase retos até a altura dos olhos.',
+      'Desça devagar, sem balançar o corpo.',
+    ],
+  },
+  elevacao_frontal_cabo: {
+    idaComForca: true,
+    fases: ['Suba o braço', 'Desça devagar'],
+    passos: [
+      'Fique de costas para a polia baixa e segure o pegador.',
+      'Suba o braço quase reto até a altura do ombro.',
+      'Desça devagar. Depois troque de braço.',
+    ],
+  },
+  crucifixo_inverso_curvado: {
+    idaComForca: true,
+    fases: ['Abra os braços', 'Desça devagar'],
+    passos: [
+      'Incline o tronco com as costas retas e os joelhos soltos.',
+      'Abra os braços até a altura dos ombros.',
+      'Desça devagar, sem mexer o tronco.',
+    ],
+  },
+  crucifixo_inverso_cabo: {
+    idaComForca: true,
+    fases: ['Abra os braços', 'Volte devagar'],
+    passos: [
+      'Segure o cabo da direita com a mão esquerda, e o da esquerda com a direita.',
+      'Abra os braços em arco até a linha dos ombros.',
+      'Volte devagar até as mãos se cruzarem.',
+    ],
+  },
+  rosca_direta_halter: {
+    idaComForca: true,
+    fases: ['Dobre os cotovelos', 'Desça devagar'],
+    passos: [
+      'Fique em pé com as palmas para a frente.',
+      'Suba os dois halteres sem mover os cotovelos.',
+      'Desça devagar até quase esticar os braços.',
+    ],
+  },
+  rosca_martelo_cruzada: {
+    idaComForca: true,
+    fases: ['Suba cruzando', 'Desça devagar'],
+    passos: [
+      'Fique em pé com as palmas viradas para o corpo.',
+      'Suba um halter na direção do ombro oposto.',
+      'Desça devagar. Depois faça com o outro braço.',
+    ],
+  },
+  rosca_unilateral_cabo: {
+    idaComForca: true,
+    fases: ['Dobre o cotovelo', 'Desça devagar'],
+    passos: [
+      'Fique de frente para a polia baixa e segure o pegador.',
+      'Suba a mão até perto do ombro, sem mover o cotovelo.',
+      'Desça devagar. Depois troque de braço.',
+    ],
+  },
+  rosca_scott_barra: {
+    idaComForca: true,
+    fases: ['Dobre os cotovelos', 'Desça devagar'],
+    passos: [
+      'Apoie a parte de trás dos braços no banco Scott.',
+      'Suba a barra sem tirar os braços do apoio.',
+      'Desça devagar até quase esticar os braços.',
+    ],
+  },
+  rosca_scott_halter: {
+    idaComForca: true,
+    fases: ['Dobre o cotovelo', 'Desça devagar'],
+    passos: [
+      'Apoie a parte de trás do braço no banco Scott.',
+      'Suba o halter sem tirar o braço do apoio.',
+      'Desça devagar. Depois troque de braço.',
+    ],
+  },
+  rosca_polia_alta: {
+    idaComForca: true,
+    fases: ['Traga até a cabeça', 'Abra devagar'],
+    passos: [
+      'Segure um pegador de cada lado, com os braços abertos.',
+      'Dobre os cotovelos, levando as mãos na direção da cabeça.',
+      'Abra devagar, sem deixar os cotovelos caírem.',
+    ],
+  },
+  triceps_testa_halter: {
+    idaComForca: false,
+    fases: ['Dobre os cotovelos', 'Estique os braços'],
+    passos: [
+      'Deite com os halteres acima do peito, palmas de frente.',
+      'Dobre só os cotovelos, até os halteres chegarem ao lado da cabeça.',
+      'Estique os braços sem mover os cotovelos.',
+    ],
+  },
+  triceps_frances_barra: {
+    idaComForca: true,
+    fases: ['Estique os braços', 'Desça atrás da cabeça'],
+    passos: [
+      'Sente com a barra atrás da cabeça e os cotovelos para cima.',
+      'Estique os braços sem abrir os cotovelos.',
+      'Desça devagar atrás da cabeça.',
+    ],
+  },
+  triceps_unilateral_cabo: {
+    idaComForca: true,
+    fases: ['Estique o braço', 'Suba devagar'],
+    passos: [
+      'Segure o pegador da polia alta com uma mão.',
+      'Empurre para baixo até esticar o braço.',
+      'Suba devagar. Depois troque de braço.',
+    ],
+  },
+  triceps_supinado_polia: {
+    idaComForca: true,
+    fases: ['Estique os braços', 'Suba devagar'],
+    passos: [
+      'Segure a barra da polia com as palmas para cima.',
+      'Leve a barra para baixo até esticar os braços.',
+      'Suba devagar, com os cotovelos parados.',
+    ],
+  },
+  triceps_coice_cabo: {
+    idaComForca: true,
+    fases: ['Estique o braço', 'Dobre devagar'],
+    passos: [
+      'Incline o tronco de frente para a polia, com o cotovelo alto.',
+      'Estique o braço para trás sem mover o cotovelo.',
+      'Dobre devagar. Depois troque de braço.',
+    ],
+  },
+  afundo_corporal: {
+    idaComForca: false,
+    fases: ['Desça o joelho', 'Empurre o chão'],
+    passos: [
+      'Dê um passo longo à frente e ponha as mãos na cintura.',
+      'Desça até o joelho de trás chegar perto do chão.',
+      'Empurre o chão com o pé da frente. Depois troque de perna.',
+    ],
+  },
+  afundo_barra: {
+    idaComForca: false,
+    fases: ['Desça o joelho', 'Empurre o chão'],
+    passos: [
+      'Apoie a barra na parte alta das costas e dê um passo longo.',
+      'Desça até o joelho de trás chegar perto do chão.',
+      'Empurre o chão com o pé da frente. Depois troque de perna.',
+    ],
+  },
+  agachamento_bulgaro_corporal: {
+    idaComForca: false,
+    fases: ['Desça na vertical', 'Empurre o chão'],
+    passos: [
+      'Apoie o peito do pé de trás em um banco firme.',
+      'Desça até a coxa da frente ficar quase paralela ao chão.',
+      'Empurre o chão com o pé da frente. Depois troque de perna.',
+    ],
+  },
+  agachamento_halter: {
+    idaComForca: false,
+    fases: ['Agache', 'Suba empurrando o chão'],
+    passos: [
+      'Fique em pé com um halter em cada mão, ao lado do corpo.',
+      'Agache levando o quadril para trás, com as costas retas.',
+      'Suba empurrando o chão com o pé inteiro.',
+    ],
+  },
+  agachamento_sumo_corporal: {
+    idaComForca: false,
+    fases: ['Agache', 'Suba empurrando o chão'],
+    passos: [
+      'Abra bem os pés, com as pontas para fora.',
+      'Agache com os joelhos na direção dos pés.',
+      'Suba empurrando o chão, sem fechar os joelhos.',
+    ],
+  },
+  extensora_unilateral: {
+    idaComForca: true,
+    fases: ['Estique o joelho', 'Desça devagar'],
+    passos: [
+      'Sente com as costas apoiadas e o rolo acima de um dos pés.',
+      'Estique uma perna sem tirar o quadril do banco.',
+      'Desça devagar. Depois troque de perna.',
+    ],
+  },
+  afundo_lateral: {
+    idaComForca: false,
+    fases: ['Desça para o lado', 'Volte ao meio'],
+    passos: [
+      'Abra bem os pés, com as pontas quase para a frente.',
+      'Desça para um lado, dobrando só esse joelho.',
+      'Volte ao meio empurrando o chão. Depois faça do outro lado.',
+    ],
+  },
+  subida_banco_corporal: {
+    idaComForca: true,
+    fases: ['Suba no banco', 'Desça devagar'],
+    passos: [
+      'Ponha um pé inteiro em um banco firme.',
+      'Suba usando a perna de cima, até ficar em pé.',
+      'Desça devagar. Depois troque de perna.',
+    ],
+  },
+  bom_dia_barra: {
+    idaComForca: false,
+    fases: ['Incline o tronco', 'Suba o tronco'],
+    passos: [
+      'Apoie a barra na parte alta das costas, com os joelhos soltos.',
+      'Leve o quadril para trás e incline o tronco, com as costas retas.',
+      'Suba levando o quadril para a frente.',
+    ],
+  },
+  stiff_smith: {
+    idaComForca: false,
+    fases: ['Desça a barra', 'Suba o tronco'],
+    passos: [
+      'Destrave a barra e fique em pé, com os joelhos soltos.',
+      'Leve o quadril para trás e desça a barra perto das pernas.',
+      'Suba levando o quadril para a frente. No fim, trave a barra.',
+    ],
+  },
+  mesa_flexora_unilateral: {
+    idaComForca: true,
+    fases: ['Dobre o joelho', 'Desça devagar'],
+    passos: [
+      'Deite de bruços com o rolo acima de um dos calcanhares.',
+      'Dobre uma perna, levando o calcanhar na direção do glúteo.',
+      'Desça devagar. Depois troque de perna.',
+    ],
+  },
+  elevacao_pelvica_unilateral: {
+    idaComForca: true,
+    fases: ['Suba o quadril', 'Desça devagar'],
+    passos: [
+      'Apoie as costas no banco e tire um pé do chão.',
+      'Suba o quadril com a força da perna apoiada.',
+      'Desça devagar. Depois troque de perna.',
+    ],
+  },
+  abducao_quatro_apoios: {
+    idaComForca: true,
+    fases: ['Abra a perna', 'Volte devagar'],
+    passos: [
+      'Apoie as mãos e os joelhos no chão.',
+      'Abra uma perna para o lado, com o joelho dobrado.',
+      'Volte devagar. Depois faça com a outra perna.',
+    ],
+  },
+  coice_solo_estendido: {
+    idaComForca: true,
+    fases: ['Suba a perna', 'Desça devagar'],
+    passos: [
+      'Apoie as mãos e os joelhos e estique uma perna para trás.',
+      'Suba a perna reta até a linha do corpo.',
+      'Desça devagar. Depois faça com a outra perna.',
+    ],
+  },
+  panturrilha_halter: {
+    idaComForca: true,
+    fases: ['Suba na ponta', 'Desça o calcanhar'],
+    passos: [
+      'Apoie a ponta dos pés em um degrau, com um halter em cada mão.',
+      'Suba o máximo que puder na ponta dos pés.',
+      'Desça devagar até o calcanhar passar da linha do degrau.',
+    ],
+  },
+  abdominal_bicicleta: {
+    idaComForca: true,
+    fases: ['Gire para um lado', 'Gire para o outro'],
+    passos: [
+      'Deite com as mãos ao lado da cabeça e os ombros fora do chão.',
+      'Leve um cotovelo na direção do joelho oposto, com a outra perna esticada.',
+      'Troque de lado devagar, sem puxar o pescoço.',
+    ],
+  },
+  abdominal_canivete: {
+    idaComForca: true,
+    fases: ['Suba braços e pernas', 'Desça devagar'],
+    passos: [
+      'Deite com o corpo esticado e os braços acima da cabeça.',
+      'Suba o tronco e as pernas ao mesmo tempo.',
+      'Desça devagar, sem bater os pés no chão.',
+    ],
+  },
+  canoinha: {
+    idaComForca: true,
+    isometrico: true,
+    fases: ['Segure firme', 'Segure firme'],
+    passos: [
+      'Deite e cole a lombar no chão.',
+      'Tire os ombros e as pernas do chão, com os braços esticados para trás.',
+      'Segure respirando. Muito difícil? Dobre os joelhos.',
+    ],
+  },
+  prancha_alta: {
+    idaComForca: true,
+    isometrico: true,
+    fases: ['Segure firme', 'Segure firme'],
+    passos: [
+      'Apoie as mãos no chão, embaixo dos ombros.',
+      'Estique as pernas e deixe o corpo em linha reta.',
+      'Segure com a barriga e os glúteos firmes, respirando.',
+    ],
+  },
+  elevacao_pernas_barra: {
+    idaComForca: true,
+    fases: ['Suba as pernas', 'Desça devagar'],
+    passos: [
+      'Pendure na barra com as pernas esticadas.',
+      'Suba as pernas até a altura do quadril.',
+      'Desça devagar, sem balançar. Muito difícil? Dobre os joelhos.',
+    ],
+  },
+  inclinacao_lateral_halter: {
+    idaComForca: true,
+    fases: ['Suba o tronco', 'Desça devagar'],
+    passos: [
+      'Segure um halter ao lado do corpo e deixe o outro braço solto.',
+      'Desça para o lado do halter e suba até passar um pouco do meio.',
+      'Volte devagar. Depois troque de lado.',
+    ],
+  },
+  rotacao_cabo: {
+    idaComForca: true,
+    fases: ['Gire o tronco', 'Volte devagar'],
+    passos: [
+      'Fique de lado para a polia e segure o pegador na frente do peito.',
+      'Gire o tronco para o lado oposto, com o quadril firme.',
+      'Volte devagar. Depois faça para o outro lado.',
+    ],
+  },
+  sustentacao_halteres: {
+    idaComForca: true,
+    isometrico: true,
+    fases: ['Segure firme', 'Segure firme'],
+    passos: [
+      'Pegue um halter pesado em cada mão, com as costas retas.',
+      'Fique em pé com o peito aberto e os ombros para baixo.',
+      'Segure firme pelo tempo da série e devolva os halteres com cuidado.',
+    ],
+  },
+  rosca_inversa_cabo: {
+    idaComForca: true,
+    fases: ['Dobre os cotovelos', 'Desça devagar'],
+    passos: [
+      'Segure a barra da polia baixa com as palmas para baixo.',
+      'Suba sem mover os cotovelos nem dobrar os punhos.',
+      'Desça devagar até quase esticar os braços.',
+    ],
+  },
+  remada_alta_barra: {
+    idaComForca: true,
+    fases: ['Suba os cotovelos', 'Desça devagar'],
+    passos: [
+      'Segure a barra na frente das coxas, na largura dos ombros.',
+      'Suba a barra perto do corpo até o peito, com os cotovelos para fora.',
+      'Desça devagar até esticar os braços.',
+    ],
+  },
+  encolhimento_smith: {
+    idaComForca: true,
+    fases: ['Suba os ombros', 'Desça devagar'],
+    passos: [
+      'Destrave a barra e fique em pé, com os braços esticados.',
+      'Suba os ombros na direção das orelhas.',
+      'Desça devagar, sem dobrar os cotovelos.',
+    ],
+  },
+  abducao_em_pe: {
+    idaComForca: true,
+    fases: ['Abra a perna', 'Volte devagar'],
+    passos: [
+      'Fique em pé e segure em um apoio firme.',
+      'Abra uma perna para o lado, sem inclinar o tronco.',
+      'Volte devagar. Depois faça com a outra perna.',
+    ],
+  },
 };

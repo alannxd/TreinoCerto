@@ -33,6 +33,16 @@ TreinoCerto é MIT: **nenhum código, texto, imagem ou animação dele pode entr
 Ideias que ficaram para depois: aquecimento sugerido, séries combinadas (bi-set), exercícios criados pela pessoa, meta de
 peso, mapa de calor do ano e importar treinos de outros apps.
 
+## Entrega 10: mais 55 exercícios
+
+O banco foi de 140 para 195, todos com vídeo 3D nosso. A lista partiu de exercícios comuns que o openGym tem e o app não tinha.
+
+- As animações do openGym são da Gym visual, com licença só para o openGym: **não podem ser copiadas nem servir de base**.
+  Nomes, dicas, passos e poses foram escritos aqui.
+- 16 dos novos não pedem equipamento, para quem treina em casa.
+- Novos aparelhos na lista do que pode faltar: banco Scott e banco declinado.
+- Precisam entrar na revisão CREF, como os outros.
+
 ## Entrega 9: revisão geral
 
 Revisão de todas as telas (320 e 390 px, claro e escuro, sem internet, dados cortados) na versão web, e das regras com toques ao acaso.
