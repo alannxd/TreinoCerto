@@ -24,10 +24,13 @@ Grátis, sem conta, sem anúncio e sem internet.
 - **140 exercícios com demonstração 3D** feita por este projeto, com os músculos em destaque.
 - **Treino ao vivo:** série, descanso, carga e repetições. Se fechar o app, o treino continua de onde parou.
 - **Sugere a próxima carga** pelo que você fez e por como foi a série.
+- **Recordes:** avisa quando você passa a sua melhor série e mostra o seu histórico em cada exercício.
+- **Sua academia:** monta a barra com as anilhas que existem lá.
 - **Troca de exercício** quando o aparelho está ocupado, falta na academia ou causa dor.
-- **Progresso:** calendário, frequência, força estimada e peso.
+- **Progresso:** calendário, frequência, força estimada e peso. Dá para corrigir um treino já salvo.
 - **Perguntas de saúde** antes do primeiro treino.
-- **Seus dados são seus:** ficam só no aparelho. A cópia de segurança em arquivo passa tudo para outro.
+- **Seus dados são seus:** ficam só no aparelho. A cópia de segurança em arquivo passa tudo para outro, e os treinos
+  também saem em planilha (CSV).
 
 ## Instalar no Android
 

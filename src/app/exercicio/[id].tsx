@@ -8,12 +8,16 @@ import { Icone } from '../../components/Icone';
 import { Faixa } from '../../components/Faixa';
 import { Texto } from '../../components/Texto';
 import { EXERCICIOS_POR_ID } from '../../data/exercises';
-import { useDados } from '../../data/useDados';
+import { useDados, useHistorico } from '../../data/useDados';
 import { DEMONSTRACOES } from '../../demo/demonstracoes';
+import { historicoDoExercicio } from '../../domain/recordes';
 import { NOME_GRUPO } from '../../domain/science';
+import { comMaiuscula, dataMedia, haQuantoTempo, plural, serieEmTexto } from '../../ui/formatos';
 import { criarEstilos, useTema } from '../../ui/TemaContexto';
 import { coresDemo, espaco, raio } from '../../ui/tema';
 import { corDaSessao, partesDoNome, RESTRICOES, rotulo, tempo } from '../../ui/textos';
+
+const VEZES_VISIVEIS = 3;
 
 export default function TelaExercicio() {
   const { cores } = useTema();
@@ -21,9 +25,12 @@ export default function TelaExercicio() {
   const { id, sessao: sessaoId } = useLocalSearchParams<{ id: string; sessao?: string }>();
   const insets = useSafeAreaInsets();
   const dados = useDados();
+  const [historico] = useHistorico();
   const exercicio = EXERCICIOS_POR_ID[id];
   if (!exercicio) return <Redirect href="/exercicios" />;
 
+  const { vezes, melhor } = historicoDoExercicio(historico, id);
+  const unidade = exercicio.unidade ?? 'repeticoes';
   const { passos } = DEMONSTRACOES[id];
   const sessao = dados?.plano.sessoes.find((s) => s.id === sessaoId);
   const posicao = sessao?.exercicios.findIndex((e) => e.exercicioId === id) ?? -1;
@@ -104,6 +111,31 @@ export default function TelaExercicio() {
             </View>
           ))}
 
+          {vezes.length > 0 && (
+            <>
+              <Texto tipo="titulo" style={{ marginTop: espaco.p }}>Seu histórico</Texto>
+              {melhor && (
+                <View style={styles.recorde}>
+                  <Icone nome="trofeu" cor={cores.tinta} />
+                  <Texto style={{ flex: 1 }}>
+                    Sua melhor série: <Texto tipo="forte">{serieEmTexto(melhor.serie, unidade)}</Texto>, em {dataMedia(melhor.em)}.
+                  </Texto>
+                </View>
+              )}
+              {vezes.slice(0, VEZES_VISIVEIS).map((v) => (
+                <View key={v.treinoId} style={styles.vez}>
+                  <Texto tipo="nota" cor={cores.tintaSuave}>{comMaiuscula(haQuantoTempo(v.em))}</Texto>
+                  <Texto tipo="forte">{v.series.map((s) => serieEmTexto(s, unidade)).join('   ')}</Texto>
+                </View>
+              ))}
+              {vezes.length > VEZES_VISIVEIS && (
+                <Texto tipo="nota" cor={cores.tintaSuave}>
+                  Mais {vezes.length - VEZES_VISIVEIS} {plural(vezes.length - VEZES_VISIVEIS, 'vez', 'vezes')} no calendário do Progresso.
+                </Texto>
+              )}
+            </>
+          )}
+
           {prescrito && (
             <Texto cor={cores.tintaSuave}>
               {prescrito.unidade === 'segundos'
@@ -142,6 +174,8 @@ const useEstilos = criarEstilos((cores) => StyleSheet.create({
   musculo: { flexDirection: 'row', alignItems: 'center', gap: espaco.p },
   amostra: { width: 14, height: 14, borderRadius: 7 },
   aviso: { flexDirection: 'row', gap: 12, padding: espaco.m, backgroundColor: cores.aviso, borderRadius: raio.m },
+  recorde: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: espaco.m, backgroundColor: cores.aviso, borderRadius: raio.m },
+  vez: { padding: 12, gap: 2, backgroundColor: cores.cartao, borderRadius: raio.m },
   passo: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   numero: {
     width: 32, height: 32, borderRadius: 16, backgroundColor: cores.tinta,

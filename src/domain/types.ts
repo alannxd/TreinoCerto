@@ -54,7 +54,7 @@ export type Restricao = 'joelho' | 'ombro' | 'lombar' | 'cotovelo' | 'punho' | '
 
 /** O que o número da carga representa no registro. */
 export type TipoDeCarga =
-  | 'barra_olimpica' // conta a barra de 20 kg
+  | 'barra_olimpica' // conta o peso da barra
   | 'barra' // barras menores, de peso variado
   | 'halteres' // um em cada mão: anota o peso de um
   | 'halter' // um só

@@ -10,6 +10,20 @@
 | 5 | Cerca de 80 exercícios e demonstrações em 3D | Feita: 140 exercícios, todos com demonstração 3D própria (`docs/DEMOS-3D.md`) |
 | 6 | Revisão completa e APK para amigos | Revisão feita. Depois do teste do dono: aparelhos 3D refeitos, 20 máquinas novas e transições corrigidas. Validado pelo dono. Falta o teste dos amigos (`docs/AMIGOS.md`) |
 | 7 | Código aberto, APK no GitHub Releases e versão web no GitHub Pages | Publicada como versão de teste (`docs/PUBLICAR.md`). Falta a revisão CREF |
+| 8 | Recordes, barra e anilhas da academia, correção de treino salvo, histórico por exercício e planilha | Feita. Falta testar no Android e publicar uma versão |
+
+## Entrega 8: ideias do openGym
+
+Lista de recursos do [openGym](https://github.com/DuarteSantos8/openGym) usada como inspiração. Ele é AGPL-3.0 e o
+TreinoCerto é MIT: **nenhum código, texto, imagem ou animação dele pode entrar aqui**. Tudo foi escrito do zero.
+
+- **Recorde:** série melhor que todas as anteriores do exercício, pela mesma conta do gráfico de evolução. A primeira vez
+  não conta, igualar não conta, e exercício parado por dor não conta.
+- **Barra e anilhas:** se a menor anilha obriga a um salto de mais de 10% da carga, o app não sugere subir. Os 10% são uma
+  margem prática, não um valor de estudo.
+
+Ideias que ficaram para depois: aquecimento sugerido, séries combinadas (bi-set), exercícios criados pela pessoa, meta de
+peso, mapa de calor do ano e importar treinos de outros apps.
 
 ## Entrega 7: código aberto e versão web
 

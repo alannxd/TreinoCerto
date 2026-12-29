@@ -1,6 +1,6 @@
 // Regras do treino ao vivo. Lógica pura: cada função devolve um novo estado.
 import { EXERCICIOS_POR_ID } from '../data/exercises';
-import { cargaInicial } from './carga';
+import { cargaInicial, type Montagem } from './carga';
 import { calcularVolume, exerciciosPermitidos, montarObservacoes } from './generator';
 import type {
   Esforco, Exercicio, ExercicioPrescrito, GrupoMuscular, Perfil, PlanoTreino, Sessao,
@@ -70,13 +70,14 @@ export function ultimaVez(historico: TreinoFeito[], exercicioId: string): SerieF
 }
 
 export function prepararExercicio(
-  prescrito: ExercicioPrescrito, historico: TreinoFeito[], perfil?: Perfil,
+  prescrito: ExercicioPrescrito, historico: TreinoFeito[], perfil?: Perfil, montagem?: Montagem,
 ): ExercicioNoTreino {
   const anteriores = ultimaVez(historico, prescrito.exercicioId);
   return {
     prescrito,
     series: [],
-    cargaKg: anteriores.at(-1)?.cargaKg ?? cargaInicial(EXERCICIOS_POR_ID[prescrito.exercicioId], prescrito, perfil),
+    cargaKg: anteriores.at(-1)?.cargaKg ?? 
+      cargaInicial(EXERCICIOS_POR_ID[prescrito.exercicioId], prescrito, perfil, montagem),
     repsAnteriores: anteriores.map((s) => s.reps),
   };
 }
@@ -107,7 +108,7 @@ export function pendencias(plano: PlanoTreino, historico: TreinoFeito[], sessao:
 
 export function iniciarTreino(
   plano: PlanoTreino, sessao: Sessao, extras: ExercicioPrescrito[], historico: TreinoFeito[], agora: number,
-  perfil?: Perfil,
+  perfil?: Perfil, montagem?: Montagem,
 ): TreinoEmAndamento {
   return {
     planoId: plano.criadoEm,
@@ -117,7 +118,7 @@ export function iniciarTreino(
     inicioMs: agora,
     atualizadoMs: agora,
     atual: 0,
-    exercicios: [...sessao.exercicios, ...extras].map((p) => prepararExercicio(p, historico, perfil)),
+    exercicios: [...sessao.exercicios, ...extras].map((p) => prepararExercicio(p, historico, perfil, montagem)),
     serieInicioMs: null,
     descanso: null,
     ultimo: null,
@@ -292,6 +293,8 @@ export function sugestoesDeTroca(
 export const exerciciosFeitos = (t: { exercicios: { series: SerieFeita[] }[] }) =>
   t.exercicios.filter((e) => e.series.length > 0).length;
 
+const faltouSerie = (l: ExercicioFeito[]) => l.some((e) => e.series.length < e.prescrito.series);
+
 /** Exige pelo menos um exercício feito. */
 export function finalizarTreino(t: TreinoEmAndamento, fimMs: number): TreinoFeito {
   if (exerciciosFeitos(t) === 0) throw new Error('Faça pelo menos uma série antes de finalizar.');
@@ -303,7 +306,7 @@ export function finalizarTreino(t: TreinoEmAndamento, fimMs: number): TreinoFeit
     ordem: t.ordem,
     inicioMs: t.inicioMs,
     fimMs,
-    parcial: t.exercicios.some((e) => e.series.length < e.prescrito.series),
+    parcial: faltouSerie(t.exercicios),
     exercicios: t.exercicios.map((e) => ({
       prescrito: e.prescrito,
       series: e.series,
@@ -311,6 +314,30 @@ export function finalizarTreino(t: TreinoEmAndamento, fimMs: number): TreinoFeit
     })),
   };
 }
+
+function mudarSeries(t: TreinoFeito, exercicio: number, mudar: (s: SerieFeita[]) => SerieFeita[]): TreinoFeito {
+  const exercicios = t.exercicios.map((e, i) => (i === exercicio ? { ...e, series: mudar(e.series) } : e));
+  return { ...t, exercicios, parcial: faltouSerie(exercicios) };
+}
+
+/** Corrige uma série de um treino já salvo. */
+export const corrigirFeito = (t: TreinoFeito, exercicio: number, serie: number, mudanca: Partial<SerieFeita>) =>
+  mudarSeries(t, exercicio, (l) => l.map((s, i) => (i === serie ? { ...s, ...mudanca } : s)));
+
+/** Um treino salvo tem pelo menos uma série: sem nenhuma, o certo é apagar o registro. */
+export const podeTirarSerie = (t: TreinoFeito) => t.exercicios.reduce((n, e) => n + e.series.length, 0) > 1;
+
+export const tirarSerie = (t: TreinoFeito, exercicio: number, serie: number) =>
+  (podeTirarSerie(t) ? mudarSeries(t, exercicio, (l) => l.filter((_, i) => i !== serie)) : t);
+
+/** Soma uma série esquecida, igual à última, ou no mínimo da faixa se não houver nenhuma. */
+export const somarSerie = (t: TreinoFeito, exercicio: number) =>
+  mudarSeries(t, exercicio, (l) => {
+    const ultima = l.at(-1);
+    return [...l, {
+      cargaKg: ultima?.cargaKg ?? 0, reps: ultima?.reps ?? t.exercicios[exercicio].prescrito.repMin, em: ultima?.em ?? t.fimMs,
+    }];
+  });
 
 export function resumir(t: TreinoFeito) {
   const series = t.exercicios.reduce((n, e) => n + e.series.length, 0);

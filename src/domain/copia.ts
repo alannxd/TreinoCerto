@@ -1,6 +1,7 @@
 // Cópia de segurança em arquivo. O conteúdo vem de fora do app, então tudo é conferido antes de gravar.
 import type { Ajustes, DadosSalvos } from '../data/storage';
 import { EXERCICIOS_POR_ID } from '../data/exercises';
+import { montagemValida } from './carga';
 import { gerarPlano, validarPerfil } from './generator';
 import { lembreteValido } from './lembrete';
 import type { Peso } from './progresso';
@@ -24,16 +25,16 @@ export interface Copia {
 export function montarCopia(
   conteudo: Pick<Copia, 'dados' | 'treinos' | 'pesos' | 'ajustes'>, agora: Date = new Date(),
 ): Copia {
-  const { tema, somDescanso, lembrete } = conteudo.ajustes;
+  const { tema, somDescanso, lembrete, montagem } = conteudo.ajustes;
   return {
     app: 'treinocerto', versao: VERSAO_COPIA, criadaEm: agora.toISOString(),
-    ...conteudo, ajustes: { tema, somDescanso, lembrete },
+    ...conteudo, ajustes: { tema, somDescanso, lembrete, montagem },
   };
 }
 
 const dois = (n: number) => String(n).padStart(2, '0');
-export const nomeDoArquivo = (d: Date) =>
-  `treinocerto-${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}-${dois(d.getHours())}${dois(d.getMinutes())}.json`;
+export const nomeDoArquivo = (d: Date, extensao: 'json' | 'csv' = 'json') =>
+  `treinocerto-${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}-${dois(d.getHours())}${dois(d.getMinutes())}.${extensao}`;
 
 type Objeto = Record<string, unknown>;
 const objeto = (v: unknown): v is Objeto => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -130,6 +131,7 @@ export function lerCopia(conteudo: string): Copia {
     ...(umDe(a.tema, ['sistema', 'claro', 'escuro']) ? { tema: a.tema as Ajustes['tema'] } : {}),
     ...(typeof a.somDescanso === 'boolean' ? { somDescanso: a.somDescanso } : {}),
     ...(lembreteValido(a.lembrete) ? { lembrete: a.lembrete } : {}),
+    ...(montagemValida(a.montagem) ? { montagem: a.montagem } : {}),
   };
   return {
     app: 'treinocerto', versao: v.versao, criadaEm: v.criadaEm, dados,

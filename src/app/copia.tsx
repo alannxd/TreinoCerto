@@ -12,6 +12,7 @@ import {
   carregarAndamento, carregarDados, carregarHistorico, carregarPesos, juntarPesos, salvarDados, salvarTreino,
 } from '../data/storage';
 import { lerCopia, montarCopia, nomeDoArquivo, type Copia } from '../domain/copia';
+import { montarPlanilha } from '../domain/planilha';
 import { dataMedia, haQuantoTempo, plural } from '../ui/formatos';
 import { criarEstilos, useTema } from '../ui/TemaContexto';
 import { espaco, raio } from '../ui/tema';
@@ -62,6 +63,10 @@ export default function TelaCopia() {
   });
   const salvarNaPasta = () => tentar(async () => {
     if (await salvarEmPasta(...montar())) guardada('Cópia salva na pasta escolhida.');
+  });
+
+  const enviarPlanilha = () => tentar(async () => {
+    await enviarArquivo(nomeDoArquivo(new Date(), 'csv'), montarPlanilha(tem.treinos), 'text/csv');
   });
 
   const abrir = () => tentar(async () => {
@@ -142,6 +147,18 @@ export default function TelaCopia() {
             </>
           )}
         </View>
+
+        {tem.treinos.length > 0 && (
+          <View style={styles.cartao}>
+            <Texto tipo="titulo">Planilha</Texto>
+            <Texto>
+              Seus treinos em um arquivo CSV, uma linha por série. Abre no Excel e no Google Planilhas, e serve para
+              mostrar a um professor. Não leva suas respostas de saúde.
+            </Texto>
+            <Botao titulo="Exportar planilha" secundario disabled={ocupado} onPress={enviarPlanilha} />
+            <Texto tipo="nota" cor={cores.tintaSuave}>A planilha não substitui a cópia: o app não lê esse arquivo de volta.</Texto>
+          </View>
+        )}
 
         <Folha aberta={enviada} titulo="A cópia chegou?" aoFechar={() => setEnviada(false)}>
           <Texto>Confira no app que você escolheu, como o Drive. O celular não avisa se o envio deu certo.</Texto>

@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnelDescanso } from '../components/AnelDescanso';
+import { AvisoRecorde } from '../components/AvisoRecorde';
 import { BarraCarregada } from '../components/BarraCarregada';
 import { BarraDeAnilhas } from '../components/BarraDeAnilhas';
 import { Botao } from '../components/Botao';
@@ -24,8 +25,11 @@ import {
   carregarAndamento, carregarDados, carregarHistorico, descartarAndamento, salvarAndamento, salvarDados, salvarTreino,
 } from '../data/storage';
 import { DEMONSTRACOES } from '../demo/demonstracoes';
-import { BARRA_KG, passoDeCarga, sugerirCarga, sugerirProximaSerie, type SugestaoCarga, usaBarraOlimpica } from '../domain/carga';
+import {
+  MONTAGEM_PADRAO, passoDeCarga, sugerirCarga, sugerirProximaSerie, type SugestaoCarga, usaBarraOlimpica,
+} from '../domain/carga';
 import { prescrever } from '../domain/generator';
+import { recordeDaUltimaSerie } from '../domain/recordes';
 import { situacaoSaude } from '../domain/saude';
 import { NOME_GRUPO } from '../domain/science';
 import {
@@ -68,6 +72,7 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
   const styles = useEstilos();
   const insets = useSafeAreaInsets();
   const { width } = useTela();
+  const montagem = ajustes.montagem ?? MONTAGEM_PADRAO;
   const tamanhoAnel = Math.min(190, width - 176);
   const acabouSozinho = useRef(false);
   const [t, setT] = useState(inicial);
@@ -164,7 +169,7 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
       const perfil = { ...dados.perfil, exerciciosEvitados: [...evitados] };
       salvarDados({ perfil, plano: trocarNoPlano(dados.plano, perfil, exercicio.id, novo) });
     }
-    mudar(trocarNoTreino(t, prepararExercicio(novo, historico, dados.perfil)));
+    mudar(trocarNoTreino(t, prepararExercicio(novo, historico, dados.perfil, montagem)));
     fechar();
   };
 
@@ -186,16 +191,16 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
     );
   const sugestaoInicial = atual.series.length === 0
     ? botaoSugestao(
-      sugerirCarga(exercicio, atual.prescrito, historico), ultimaVez(historico, exercicio.id).at(-1)?.cargaKg,
+      sugerirCarga(exercicio, atual.prescrito, historico, montagem), ultimaVez(historico, exercicio.id).at(-1)?.cargaKg,
     ) : null;
-  const sugestaoProxima = botaoSugestao(sugerirProximaSerie(exercicio, atual), atual.series.at(-1)?.cargaKg);
+  const sugestaoProxima = botaoSugestao(sugerirProximaSerie(exercicio, atual, montagem), atual.series.at(-1)?.cargaKg);
 
-  const passoCarga = passoDeCarga(exercicio);
+  const passoCarga = passoDeCarga(exercicio, montagem);
   // Com a barra desenhada, a legenda dela já diz o que o número conta. Ela aparece desde o zero,
   // para os botões de carga não mudarem de lugar enquanto a pessoa toca.
   const mostraBarra = usaBarraOlimpica(exercicio);
   /** Do zero, o primeiro passo já é a barra sem anilhas. */
-  const comBarra = (antes: number, kg: number) => (mostraBarra && antes === 0 && kg === passoCarga ? BARRA_KG : kg);
+  const comBarra = (antes: number, kg: number) => (mostraBarra && antes === 0 && kg === passoCarga ? montagem.barraKg : kg);
   const passadorCarga = (rotulo: string) => (
     <Passador
       key={`carga-${t.atual}`}
@@ -211,8 +216,14 @@ function AoVivo({ inicial }: { inicial: TreinoEmAndamento }) {
   const ultimaSerie = ultimo?.series.at(-1);
   const segundos = ultimo?.prescrito.unidade === 'segundos';
 
+  const recorde = ultimo && recordeDaUltimaSerie(historico, ultimo);
   const correcao = ultimo && ultimaSerie && (
     <>
+      {recorde && (
+        <AvisoRecorde
+          texto={`${serieEmTexto(recorde.serie, ultimo.prescrito.unidade)}. Antes: ${serieEmTexto(recorde.anterior, ultimo.prescrito.unidade)}.`}
+        />
+      )}
       <Passador
         key={`reps-${t.ultimo}-${ultimo.series.length}`}
         rotulo={segundos ? 'Quantos segundos você segurou?' : 'Quantas repetições você fez?'}

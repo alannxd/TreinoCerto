@@ -2,8 +2,8 @@
 export const PODE_ESCOLHER_PASTA = false;
 
 /** Devolve false se a pessoa desistiu. */
-export async function enviarArquivo(nome: string, texto: string): Promise<boolean> {
-  const arquivo = new File([texto], nome, { type: 'application/json' });
+export async function enviarArquivo(nome: string, texto: string, tipo = 'application/json'): Promise<boolean> {
+  const arquivo = new File([texto], nome, { type: tipo });
   // O app instalado no iPhone não baixa arquivos direito. Lá, a lista de compartilhar tem Salvar em Arquivos.
   if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [arquivo] })) {
     try {

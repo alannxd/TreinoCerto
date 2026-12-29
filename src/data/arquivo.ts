@@ -8,14 +8,14 @@ const MAXIMO_BYTES = 50 * 1024 * 1024;
 export const PODE_ESCOLHER_PASTA = true;
 
 /** Abre a lista de apps do celular, como Drive ou Arquivos. O sistema não informa se o envio terminou, e a resposta é sempre true. */
-export async function enviarArquivo(nome: string, texto: string): Promise<boolean> {
+export async function enviarArquivo(nome: string, texto: string, tipo = TIPO): Promise<boolean> {
   const pasta = new Directory(Paths.cache, 'copia');
   // Cópias antigas têm dados de saúde: não ficam esquecidas no cache.
   if (pasta.exists) pasta.delete();
   pasta.create();
   const arquivo = new File(pasta, nome);
   await arquivo.write(texto);
-  await Sharing.shareAsync(arquivo.uri, { mimeType: TIPO, dialogTitle: 'Guardar cópia do TreinoCerto' });
+  await Sharing.shareAsync(arquivo.uri, { mimeType: tipo, dialogTitle: 'Guardar arquivo do TreinoCerto' });
   return true;
 }
 

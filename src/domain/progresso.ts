@@ -2,7 +2,7 @@
 import { EXERCICIOS_POR_ID } from '../data/exercises';
 import { forcaEstimada } from './carga';
 import { NOME_GRUPO } from './science';
-import { resumir, type TreinoFeito } from './treino';
+import { resumir, type SerieFeita, type TreinoFeito } from './treino';
 import type { GrupoMuscular, Perfil, PlanoTreino } from './types';
 
 export interface Peso {
@@ -104,18 +104,22 @@ export function medidaDe(exercicioId: string): Medida {
   return !e || e.carga === 'corpo' || e.equipamento.includes('peso_corporal') ? 'reps' : 'kg';
 }
 
+/** Nota de uma série para comparar com outras do mesmo exercício. Null se ela não serve para comparar. */
+export function valorDaSerie(s: SerieFeita, medida: Medida): number | null {
+  if (s.reps <= 0 || (medida === 'kg' && s.cargaKg <= 0)) return null;
+  return Math.round((medida === 'kg' ? forcaEstimada(s.cargaKg, s.reps) : s.reps) * 10) / 10;
+}
+
 /** Melhor série de cada treino, do mais antigo para o mais novo. */
 export function evolucao(historico: TreinoFeito[], exercicioId: string): Ponto[] {
   const medida = medidaDe(exercicioId);
   return historico
     .flatMap((t) => {
-      const series = t.exercicios
+      const valores = t.exercicios
         .filter((e) => e.prescrito.exercicioId === exercicioId)
         .flatMap((e) => e.series)
-        .filter((s) => s.reps > 0 && (medida !== 'kg' || s.cargaKg > 0));
-      if (series.length === 0) return [];
-      const valores = series.map((s) => (medida === 'kg' ? forcaEstimada(s.cargaKg, s.reps) : s.reps));
-      return [{ em: t.inicioMs, valor: Math.round(Math.max(...valores) * 10) / 10 }];
+        .flatMap((s) => valorDaSerie(s, medida) ?? []);
+      return valores.length === 0 ? [] : [{ em: t.inicioMs, valor: Math.max(...valores) }];
     })
     .sort((a, b) => a.em - b.em);
 }

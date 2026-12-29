@@ -13,9 +13,10 @@ import { EXERCICIOS_POR_ID } from '../../data/exercises';
 import { APARELHOS } from '../../data/aparelhos';
 import { salvarDados, type EscolhaTema } from '../../data/storage';
 import { useDadosEditaveis } from '../../data/useDados';
+import { ANILHAS_KG, MONTAGEM_PADRAO } from '../../domain/carga';
 import { PERGUNTAS_SAUDE } from '../../domain/saude';
 import { NOME_GRUPO } from '../../domain/science';
-import { haQuantoTempo, horario } from '../../ui/formatos';
+import { haQuantoTempo, horario, numero } from '../../ui/formatos';
 import { abrirTela } from '../../ui/navegar';
 import { criarEstilos, useTema } from '../../ui/TemaContexto';
 import { espaco, raio } from '../../ui/tema';
@@ -59,7 +60,7 @@ export default function TelaPerfil() {
     ...(faltando.length ? [['Falta na academia', faltando.join(', ')] as [string, string]] : []),
   ];
 
-  const { lembrete, ultimaCopiaEm } = ajustes;
+  const { lembrete, ultimaCopiaEm, montagem = MONTAGEM_PADRAO } = ajustes;
   const atalhos: { titulo: string; nota: string; abrir: () => void }[] = [
     // O navegador não avisa em um horário marcado.
     ...(Platform.OS === 'web' ? [] : [{
@@ -69,6 +70,12 @@ export default function TelaPerfil() {
         : 'Desligado',
       abrir: () => abrirTela('/lembretes'),
     }]),
+    ...(perfil.equipamento === 'academia_completa' ? [{
+      titulo: 'Barra e anilhas',
+      nota: `Barra de ${numero(montagem.barraKg)} kg, ${montagem.anilhas.length === ANILHAS_KG.length
+        ? 'todas as anilhas' : `anilhas de ${montagem.anilhas.map(numero).join(', ')}`}`,
+      abrir: () => abrirTela('/barra'),
+    }] : []),
     {
       titulo: 'Cópia de segurança',
       nota: ultimaCopiaEm ? `Última feita ${haQuantoTempo(ultimaCopiaEm)}` : 'Nenhuma ainda',

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeOut, LinearTransition, SlideInLeft, SlideInRight } from 'react-native-reanimated';
-import { anilhasPorLado, BARRA_KG } from '../domain/carga';
+import { anilhasPorLado, MONTAGEM_PADRAO } from '../domain/carga';
 import { numero } from '../ui/formatos';
 import { criarEstilos, useTema } from '../ui/TemaContexto';
 import { Texto } from './Texto';
@@ -18,16 +18,18 @@ const VISUAL: Record<number, { cor: string; altura: number; largura: number }> =
 
 /** Mostra quais anilhas colocar na barra. As anilhas deslizam ao mudar a carga. */
 export function BarraCarregada({ kg }: { kg: number }) {
-  const { cores } = useTema();
+  const { cores, ajustes } = useTema();
   const styles = useEstilos();
-  const montagem = anilhasPorLado(kg);
+  const escolhida = ajustes.montagem ?? MONTAGEM_PADRAO;
+  const barra = numero(escolhida.barraKg);
+  const montagem = anilhasPorLado(kg, escolhida);
   const { anilhas, sobra } = montagem ?? { anilhas: [], sobra: 0 };
 
   const texto = !montagem
-    ? `A barra sozinha pesa ${BARRA_KG} kg`
+    ? `A barra sozinha pesa ${barra} kg`
     : anilhas.length === 0
-    ? `Só a barra de ${BARRA_KG} kg`
-    : `Barra de ${BARRA_KG} kg e, de cada lado, ${anilhas.map(numero).join(' + ')}`;
+    ? `Só a barra de ${barra} kg`
+    : `Barra de ${barra} kg e, de cada lado, ${anilhas.map(numero).join(' + ')}`;
 
   const lado = (esquerdo: boolean) => (
     <View style={[styles.lado, esquerdo && { flexDirection: 'row-reverse' }]}>

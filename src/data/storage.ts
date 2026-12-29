@@ -1,4 +1,5 @@
 // Tudo que o app guarda. Nada sai do celular.
+import type { Montagem } from '../domain/carga';
 import type { Lembrete } from '../domain/lembrete';
 import { inicioDoDia, type Peso } from '../domain/progresso';
 import type { TreinoEmAndamento, TreinoFeito } from '../domain/treino';
@@ -22,6 +23,8 @@ export interface Ajustes {
   tema: EscolhaTema;
   somDescanso: boolean;
   lembrete?: Lembrete;
+  /** Barra e anilhas da academia da pessoa. Ausente: barra de 20 kg e todas as anilhas. */
+  montagem?: Montagem;
   /** Quando a pessoa preferiu manter o número de dias do plano. */
   manteveDiasEm?: number;
   ultimaCopiaEm?: number;

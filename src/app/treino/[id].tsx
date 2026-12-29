@@ -23,7 +23,7 @@ import { espaco, fontes, raio } from '../../ui/tema';
 import { corDaSessao, partesDoNome, seriesEReps, tempo } from '../../ui/textos';
 
 export default function TelaTreino() {
-  const { cores } = useTema();
+  const { cores, ajustes } = useTema();
   const styles = useEstilos();
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
@@ -44,7 +44,9 @@ export default function TelaTreino() {
   const comecar = () => {
     if (!andamento) {
       const extras = faltou.filter((e) => incluidos.includes(e.exercicioId));
-      salvarAndamento(iniciarTreino(dados.plano, sessao, extras, historico, Date.now(), dados.perfil));
+      salvarAndamento(iniciarTreino(
+        dados.plano, sessao, extras, historico, Date.now(), dados.perfil, ajustes.montagem,
+      ));
       prepararAvisos();
     }
     abrirTela('/aovivo');

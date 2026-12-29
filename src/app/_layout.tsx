@@ -71,6 +71,7 @@ function Telas() {
         />
         <Stack.Screen name="foco" options={{ title: 'Foco' }} />
         <Stack.Screen name="lembretes" options={{ title: 'Lembretes' }} />
+        <Stack.Screen name="barra" options={{ title: 'Barra e anilhas' }} />
         <Stack.Screen name="copia" options={{ title: 'Seus dados' }} />
         <Stack.Screen name="saude" options={{ title: 'Saúde' }} />
       </Stack>
