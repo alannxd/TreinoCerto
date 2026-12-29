@@ -952,10 +952,25 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/triceps_maquina_mini.webp'),
     video: require('../../assets/demos/triceps_maquina.mp4'),
   },
+  triceps_supinado_polia: {
+    capa: require('../../assets/demos/triceps_supinado_polia.webp'),
+    mini: require('../../assets/demos/triceps_supinado_polia_mini.webp'),
+    video: require('../../assets/demos/triceps_supinado_polia.mp4'),
+  },
   triceps_testa: {
     capa: require('../../assets/demos/triceps_testa.webp'),
     mini: require('../../assets/demos/triceps_testa_mini.webp'),
     video: require('../../assets/demos/triceps_testa.mp4'),
+  },
+  triceps_testa_halter: {
+    capa: require('../../assets/demos/triceps_testa_halter.webp'),
+    mini: require('../../assets/demos/triceps_testa_halter_mini.webp'),
+    video: require('../../assets/demos/triceps_testa_halter.mp4'),
+  },
+  triceps_unilateral_cabo: {
+    capa: require('../../assets/demos/triceps_unilateral_cabo.webp'),
+    mini: require('../../assets/demos/triceps_unilateral_cabo_mini.webp'),
+    video: require('../../assets/demos/triceps_unilateral_cabo.mp4'),
   },
   voador: {
     capa: require('../../assets/demos/voador.webp'),

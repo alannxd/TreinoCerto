@@ -42,6 +42,7 @@ O banco foi de 140 para 195, todos com vídeo 3D nosso. A lista partiu de exerc�
 - 16 dos novos não pedem equipamento, para quem treina em casa.
 - Novos aparelhos na lista do que pode faltar: banco Scott e banco declinado.
 - Precisam entrar na revisão CREF, como os outros.
+- Vídeos antigos com contorno serrilhado ou músculo escondido estão sendo refeitos aos poucos.
 
 ## Entrega 9: revisão geral
 
