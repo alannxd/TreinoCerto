@@ -21,6 +21,7 @@ export default function TelaExercicios() {
   const styles = useEstilos();
   const insets = useSafeAreaInsets();
   const [busca, setBusca] = useState('');
+  const [focada, setFocada] = useState(false);
   const [grupo, setGrupo] = useState<GrupoMuscular | null>(null);
 
   const lista = useMemo(() => {
@@ -51,7 +52,7 @@ export default function TelaExercicios() {
     <View style={{ flex: 1, paddingTop: insets.top + espaco.m }}>
       <View style={styles.topo}>
         <Texto tipo="destaque">Exercícios</Texto>
-        <View style={styles.busca}>
+        <View style={[styles.busca, focada && { borderColor: cores.tinta }]}>
           <Icone nome="buscar" cor={cores.tintaSuave} tamanho={22} />
           <TextInput
             accessibilityLabel="Buscar exercício ou músculo"
@@ -59,6 +60,8 @@ export default function TelaExercicios() {
             placeholderTextColor={cores.tintaSuave}
             value={busca}
             onChangeText={setBusca}
+            onFocus={() => setFocada(true)}
+            onBlur={() => setFocada(false)}
             autoCorrect={false}
             style={styles.entrada}
           />
@@ -94,7 +97,11 @@ const useEstilos = criarEstilos((cores) => StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: espaco.p, paddingHorizontal: espaco.m,
     backgroundColor: cores.cartao, borderRadius: raio.m, borderWidth: 1.5, borderColor: cores.borda,
   },
-  entrada: { flex: 1, minHeight: 50, fontFamily: fontes.corpo, fontSize: 16, color: cores.tinta },
+  entrada: {
+    // Na web, quem mostra o foco é a borda do campo inteiro.
+    outlineStyle: 'solid', outlineWidth: 0,
+    flex: 1, minHeight: 50, fontFamily: fontes.corpo, fontSize: 16, color: cores.tinta,
+  },
   filtros: { paddingHorizontal: espaco.m, paddingVertical: 12, gap: espaco.p },
   filtro: {
     minHeight: 44, justifyContent: 'center', paddingHorizontal: espaco.m,
