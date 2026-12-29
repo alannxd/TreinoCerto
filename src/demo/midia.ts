@@ -8,10 +8,20 @@ export interface Midia {
 }
 
 export const MIDIA: Record<string, Midia> = {
+  abdominal_bicicleta: {
+    capa: require('../../assets/demos/abdominal_bicicleta.webp'),
+    mini: require('../../assets/demos/abdominal_bicicleta_mini.webp'),
+    video: require('../../assets/demos/abdominal_bicicleta.mp4'),
+  },
   abdominal_cabo: {
     capa: require('../../assets/demos/abdominal_cabo.webp'),
     mini: require('../../assets/demos/abdominal_cabo_mini.webp'),
     video: require('../../assets/demos/abdominal_cabo.mp4'),
+  },
+  abdominal_canivete: {
+    capa: require('../../assets/demos/abdominal_canivete.webp'),
+    mini: require('../../assets/demos/abdominal_canivete_mini.webp'),
+    video: require('../../assets/demos/abdominal_canivete.mp4'),
   },
   abdominal_infra: {
     capa: require('../../assets/demos/abdominal_infra.webp'),
@@ -38,6 +48,11 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/abducao_deitado_mini.webp'),
     video: require('../../assets/demos/abducao_deitado.mp4'),
   },
+  abducao_quatro_apoios: {
+    capa: require('../../assets/demos/abducao_quatro_apoios.webp'),
+    mini: require('../../assets/demos/abducao_quatro_apoios_mini.webp'),
+    video: require('../../assets/demos/abducao_quatro_apoios.mp4'),
+  },
   adutor_cabo: {
     capa: require('../../assets/demos/adutor_cabo.webp'),
     mini: require('../../assets/demos/adutor_cabo_mini.webp'),
@@ -48,10 +63,25 @@ export const MIDIA: Record<string, Midia> = {
     mini: require('../../assets/demos/adutor_deitado_mini.webp'),
     video: require('../../assets/demos/adutor_deitado.mp4'),
   },
+  afundo_barra: {
+    capa: require('../../assets/demos/afundo_barra.webp'),
+    mini: require('../../assets/demos/afundo_barra_mini.webp'),
+    video: require('../../assets/demos/afundo_barra.mp4'),
+  },
+  afundo_corporal: {
+    capa: require('../../assets/demos/afundo_corporal.webp'),
+    mini: require('../../assets/demos/afundo_corporal_mini.webp'),
+    video: require('../../assets/demos/afundo_corporal.mp4'),
+  },
   afundo_halter: {
     capa: require('../../assets/demos/afundo_halter.webp'),
     mini: require('../../assets/demos/afundo_halter_mini.webp'),
     video: require('../../assets/demos/afundo_halter.mp4'),
+  },
+  afundo_lateral: {
+    capa: require('../../assets/demos/afundo_lateral.webp'),
+    mini: require('../../assets/demos/afundo_lateral_mini.webp'),
+    video: require('../../assets/demos/afundo_lateral.mp4'),
   },
   afundo_smith: {
     capa: require('../../assets/demos/afundo_smith.webp'),
@@ -62,6 +92,11 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/agachamento_bulgaro.webp'),
     mini: require('../../assets/demos/agachamento_bulgaro_mini.webp'),
     video: require('../../assets/demos/agachamento_bulgaro.mp4'),
+  },
+  agachamento_bulgaro_corporal: {
+    capa: require('../../assets/demos/agachamento_bulgaro_corporal.webp'),
+    mini: require('../../assets/demos/agachamento_bulgaro_corporal_mini.webp'),
+    video: require('../../assets/demos/agachamento_bulgaro_corporal.mp4'),
   },
   agachamento_corporal: {
     capa: require('../../assets/demos/agachamento_corporal.webp'),
@@ -136,6 +171,10 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/cadeira_flexora.webp'),
     mini: require('../../assets/demos/cadeira_flexora_mini.webp'),
     video: require('../../assets/demos/cadeira_flexora.mp4'),
+  },
+  canoinha: {
+    capa: require('../../assets/demos/canoinha.webp'),
+    mini: require('../../assets/demos/canoinha_mini.webp'),
   },
   coice_cabo: {
     capa: require('../../assets/demos/coice_cabo.webp'),
@@ -431,6 +470,10 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/prancha.webp'),
     mini: require('../../assets/demos/prancha_mini.webp'),
   },
+  prancha_alta: {
+    capa: require('../../assets/demos/prancha_alta.webp'),
+    mini: require('../../assets/demos/prancha_alta_mini.webp'),
+  },
   prancha_lateral: {
     capa: require('../../assets/demos/prancha_lateral.webp'),
     mini: require('../../assets/demos/prancha_lateral_mini.webp'),
@@ -659,6 +702,10 @@ export const MIDIA: Record<string, Midia> = {
     capa: require('../../assets/demos/supino_smith.webp'),
     mini: require('../../assets/demos/supino_smith_mini.webp'),
     video: require('../../assets/demos/supino_smith.mp4'),
+  },
+  sustentacao_halteres: {
+    capa: require('../../assets/demos/sustentacao_halteres.webp'),
+    mini: require('../../assets/demos/sustentacao_halteres_mini.webp'),
   },
   terra_sumo: {
     capa: require('../../assets/demos/terra_sumo.webp'),

@@ -470,11 +470,11 @@ NO_POSTE = dict(quadril=(0, 0, 0.925), tronco=0, mao_d=(0.42, 0.3, 1.18), pega_d
                 mao=(0.2, 0.06, 0.98), mao_aberta=True, pega=(0, 0.3, 1), palma=(-1, 0, 0), cotovelo=(1, -0.6, 0))
 ex('adutor_cabo', 'adutores', '', 10, dict(NO_POSTE, perna=(180, 180), abducao=30), dict(perna=(172, 172), abducao=-11),
    lambda: monta(poste(-0.42, 0.3), polia(0, 0.14, x=1.25, altura=1.7, ao_lado=True), caneleira('l'), cabo((1.12, 0, 0.14), ponto('tornozelo_l', (0, 0, 0.04)))), 10)
-ex('abducao_cabo', 'abdutores', 'gluteos', 28, dict(NO_POSTE, perna=(173, 173), abducao=-8), dict(perna=(180, 180), abducao=36),
+ex('abducao_cabo', 'abdutores', 'gluteos', 160, dict(NO_POSTE, perna=(173, 173), abducao=-8), dict(perna=(180, 180), abducao=36),
    lambda: monta(poste(-0.42, 0.3), polia(0, 0.14, x=-1.15, altura=1.7, ao_lado=True, sentido=1), caneleira('l'), cabo((-1.02, 0, 0.14), ponto('tornozelo_l', (0, 0, 0.04)))), 10)
 DE_LADO = dict(quadril=(0, 0, 0.19), tronco=-92, rolagem=90, cabeca=0, abducao=0, perna=(94, 94), ponta=15, mao=(0.02, -0.78, 0.1), mao_aberta=True, pega=(1, 0, 0), palma=(0, 0, 1),
                cotovelo=(1, -0.2, 0), mao_d=(-0.3, -0.22, 0.008), mao_aberta_d=True, pega_d=(0, 1, 0), palma_d=(0, 0, -1), dedos_d=(-1, 0, 0), cotovelo_d=(-0.5, -0.4, 1))
-ex('abducao_deitado', 'abdutores', 'gluteos', 60, DE_LADO, dict(perna_d=(52, 52), perna=(94, 94)), sobe=16)
+ex('abducao_deitado', 'abdutores', 'gluteos', 235, DE_LADO, dict(perna_d=(52, 52), perna=(94, 94)), sobe=22)
 ex('adutor_deitado', 'adutores', '', 62, dict(DE_LADO, perna_d=(38, 148), perna=(94, 94)), dict(perna=(72, 72), perna_d=(38, 148)), sobe=20)
 
 # ================================================================ MÁQUINAS
