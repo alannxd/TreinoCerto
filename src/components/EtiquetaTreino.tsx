@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { Sessao } from '../domain/types';
 import { fontes, raio } from '../ui/tema';
-import { corDaSessao, partesDoNome } from '../ui/textos';
+import { corDaSessao, marcaDoTreino } from '../ui/textos';
 import { Texto } from './Texto';
 
 /** Letra do treino em uma anilha vista de lado. */
@@ -9,7 +9,7 @@ export function EtiquetaTreino({ sessao }: { sessao: Pick<Sessao, 'nome' | 'orde
   const cor = corDaSessao(sessao);
   return (
     <View style={[styles.anilha, { backgroundColor: cor.fundo }]}>
-      <Texto cor={cor.texto} style={styles.letra}>{partesDoNome(sessao).letra}</Texto>
+      <Texto cor={cor.texto} style={styles.letra}>{marcaDoTreino(sessao)}</Texto>
     </View>
   );
 }

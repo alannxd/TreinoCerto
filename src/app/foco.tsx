@@ -51,6 +51,9 @@ export default function TelaFoco() {
         <Texto cor={cores.tintaSuave}>
           Escolha até {MAX_FOCOS} regiões. O resto do corpo continua no treino, e você pode mudar quando quiser.
         </Texto>
+        {dados.plano.prontoId && (
+          <Texto tipo="forte">Você usa um plano pronto. Se confirmar aqui, ele sai e entra um plano montado pelo app.</Texto>
+        )}
         <Opcoes
           titulo="Foco" opcoes={OPCOES} selecionados={foco.length ? foco : ['equilibrado']} multipla
           aoTocar={(v) => setFoco((l) => (v === 'equilibrado' ? [] : alternarFoco(l, v)))}

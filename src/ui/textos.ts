@@ -87,6 +87,12 @@ export function partesDoNome(s: Pick<Sessao, 'nome'>): { letra: string; nome: st
   return { letra: prefixo.replace('Treino ', ''), nome: resto.join(' - ') };
 }
 
+/** Letra para as etiquetas pequenas. Um treino fora do plano não tem letra. */
+export function marcaDoTreino(s: Pick<Sessao, 'nome'>): string {
+  const { letra } = partesDoNome(s);
+  return letra.length === 1 ? letra : '+';
+}
+
 export const corDaSessao = (s: Pick<Sessao, 'ordem'>) => ANILHAS[s.ordem % ANILHAS.length];
 
 export const seriesEReps = (e: ExercicioPrescrito) =>

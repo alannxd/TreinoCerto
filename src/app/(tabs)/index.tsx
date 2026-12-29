@@ -29,7 +29,7 @@ import { entrar } from '../../ui/movimento';
 import { abrirTela } from '../../ui/navegar';
 import { criarEstilos, useTema } from '../../ui/TemaContexto';
 import { espaco, fontes, raio } from '../../ui/tema';
-import { corDaSessao, partesDoNome } from '../../ui/textos';
+import { corDaSessao, marcaDoTreino, partesDoNome } from '../../ui/textos';
 
 const abrir = (s: Sessao) => abrirTela({ pathname: '/treino/[id]', params: { id: s.id } });
 
@@ -86,7 +86,7 @@ export default function TelaHoje() {
         {visivel && <StatusBar style="dark" />}
         <View style={[styles.palco, { backgroundColor: cor.fundo, paddingTop: insets.top + espaco.m }]}>
           <Animated.View key={letra} entering={FadeInRight.springify().mass(1).damping(17)} style={styles.gigante}>
-            <Texto cor={cor.texto} style={styles.letraGigante} accessible={false}>{letra}</Texto>
+            <Texto cor={cor.texto} style={styles.letraGigante} accessible={false}>{marcaDoTreino(destaque)}</Texto>
           </Animated.View>
           <Marca cor={cor.texto} />
           <View style={styles.abertura}>
@@ -170,6 +170,18 @@ export default function TelaHoje() {
               </Animated.View>
             );
           })}
+
+          <Toque
+            accessibilityLabel="Planos e treinos prontos" onPress={() => abrirTela('/prontos')}
+            style={[styles.linha, { marginTop: espaco.p }]}
+          >
+            <Icone nome="lista" cor={cores.tinta} />
+            <View style={{ flex: 1 }}>
+              <Texto tipo="subtitulo">Planos e treinos prontos</Texto>
+              <Texto tipo="nota" cor={cores.tintaSuave}>Troque de plano ou faça um treino diferente só hoje</Texto>
+            </View>
+            <Icone nome="avancar" cor={cores.tintaSuave} tamanho={20} />
+          </Toque>
 
           <Texto tipo="titulo" style={{ marginTop: espaco.m }}>Séries por músculo</Texto>
           <Texto cor={cores.tintaSuave}>

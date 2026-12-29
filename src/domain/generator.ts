@@ -212,7 +212,7 @@ function segundosPorSerie(e: ExercicioPrescrito): number {
   return execucao + e.descansoSegundos;
 }
 
-function duracaoSegundos(exercicios: ExercicioPrescrito[]): number {
+export function duracaoSegundos(exercicios: ExercicioPrescrito[]): number {
   return exercicios.reduce(
     (total, e) => total + PREPARO_EXERCICIO_SEG + e.series * segundosPorSerie(e),
     AQUECIMENTO_SEG,
@@ -364,6 +364,8 @@ export function montarObservacoes(
   volume: Partial<Record<GrupoMuscular, number>>,
   permitidos: Exercicio[],
   sessoes: Pick<Sessao, 'exercicios'>[],
+  /** Um plano pronto tem exercícios fixos: mais tempo não muda as séries dele. */
+  pronto = false,
 ): string[] {
   const obs = [
     'Este plano segue diretrizes gerais e não substitui avaliação médica nem de profissional de educação física.',
@@ -397,11 +399,12 @@ export function montarObservacoes(
   const abaixo = GRUPOS_PRINCIPAIS.filter((g) => !semExercicio.includes(g) && (volume[g] ?? 0) < minimo);
   if (abaixo.length > 0) {
     obs.push(
-      `Abaixo de ${minimo} séries por semana: ${nomes(abaixo)}. Mais dias ou minutos podem aumentar esse volume.`,
+      `Abaixo de ${minimo} séries por semana: ${nomes(abaixo)}. ${pronto
+        ? 'Um plano montado pelo app distribui melhor as séries.' : 'Mais dias ou minutos podem aumentar esse volume.'}`,
     );
   }
   const maisLonga = Math.max(...sessoes.map((s) => duracaoSegundos(s.exercicios))) / 60;
-  if (abaixo.length === 0 && maisLonga < perfil.minutosPorTreino * 0.8) {
+  if (!pronto && abaixo.length === 0 && maisLonga < perfil.minutosPorTreino * 0.8) {
     obs.push('Os treinos ficaram mais curtos que o seu tempo: as séries da semana já chegam à meta do seu nível.');
   }
   const semTempo = complementos.filter((g) =>

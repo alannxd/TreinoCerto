@@ -6,7 +6,7 @@ import { Botao } from '../components/Botao';
 import { PerguntasSaude } from '../components/PerguntasSaude';
 import { Texto } from '../components/Texto';
 import { carregarDados, salvarDados } from '../data/storage';
-import { gerarPlano } from '../domain/generator';
+import { refazerPlano } from '../domain/prontos';
 import { montarSaude, precisaCautela, respostasDe } from '../domain/saude';
 import { criarEstilos, useTema } from '../ui/TemaContexto';
 import { espaco } from '../ui/tema';
@@ -33,7 +33,7 @@ export default function TelaSaude() {
     try {
       // O plano só muda se a necessidade de cautela mudou. Senão, a fila de treinos continua igual.
       const mudou = precisaCautela(novo) !== precisaCautela(perfil);
-      salvarDados({ perfil: novo, plano: mudou ? gerarPlano(novo) : plano });
+      salvarDados({ perfil: novo, plano: mudou ? refazerPlano(plano, novo) : plano });
     } catch (e) {
       setErro(e instanceof Error ? e.message : 'Não foi possível salvar.');
       return;

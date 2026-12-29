@@ -58,6 +58,9 @@ export interface TreinoFeito {
   exercicios: ExercicioFeito[];
 }
 
+/** Marca os treinos feitos fora do plano. */
+export const AVULSO = 'avulso';
+
 export const HORAS_PARA_PERGUNTAR = 4;
 
 /** Última vez que o exercício foi feito. O histórico vem do mais novo para o mais antigo. */
@@ -98,7 +101,7 @@ export function ultimoFeito(plano: PlanoTreino, historico: TreinoFeito[], sessao
 
 /** Exercícios que ficaram sem nenhuma série no último treino, sem contar os parados por dor. */
 export function pendencias(plano: PlanoTreino, historico: TreinoFeito[], sessao: Sessao): ExercicioPrescrito[] {
-  const ultimo = historico[0];
+  const ultimo = historico.find((t) => t.planoId !== AVULSO);
   if (!ultimo || ultimo.planoId !== plano.criadoEm) return [];
   const naSessao = new Set(sessao.exercicios.map((e) => e.exercicioId));
   return ultimo.exercicios
@@ -107,7 +110,7 @@ export function pendencias(plano: PlanoTreino, historico: TreinoFeito[], sessao:
 }
 
 export function iniciarTreino(
-  plano: PlanoTreino, sessao: Sessao, extras: ExercicioPrescrito[], historico: TreinoFeito[], agora: number,
+  plano: Pick<PlanoTreino, 'criadoEm'>, sessao: Sessao, extras: ExercicioPrescrito[], historico: TreinoFeito[], agora: number,
   perfil?: Perfil, montagem?: Montagem,
 ): TreinoEmAndamento {
   return {
@@ -256,11 +259,17 @@ export function trocarNoPlano(
     return { ...s, exercicios };
   });
   const volume = calcularVolume(sessoes);
+  // Um plano pronto pode repetir os treinos na semana, e não usa foco nem complementos.
+  if (plano.prontoId) {
+    const voltas = perfil.diasPorSemana / sessoes.length;
+    for (const g of Object.keys(volume) as GrupoMuscular[]) volume[g] = Math.round(volume[g]! * voltas * 2) / 2;
+  }
+  const base = plano.prontoId ? { ...perfil, complementos: [] } : perfil;
   return {
     ...plano,
     sessoes,
     volumeSemanalPorGrupo: volume,
-    observacoes: montarObservacoes(perfil, volume, exerciciosPermitidos(perfil), sessoes),
+    observacoes: montarObservacoes(base, volume, exerciciosPermitidos(perfil), sessoes, !!plano.prontoId),
   };
 }
 

@@ -22,6 +22,14 @@ TreinoCerto é MIT: **nenhum código, texto, imagem ou animação dele pode entr
 - **Barra e anilhas:** se a menor anilha obriga a um salto de mais de 10% da carga, o app não sugere subir. Os 10% são uma
   margem prática, não um valor de estudo.
 
+- **Planos prontos** (`src/domain/prontos.ts`): 10 planos que entram no lugar do plano do app. Divisões clássicas, com exercícios
+  escolhidos por nós. Repetições e descanso seguem o objetivo, menos no 5x5.
+- **Treinos avulsos:** 13 treinos para um dia só. Entram no histórico e não mexem na fila do plano.
+- **Adaptação:** exercício que a pessoa não pode ou não quer fazer é trocado por outro do mesmo músculo, e a tela mostra a
+  troca. Se sobrar metade ou menos de um treino, o app não oferece o plano. O 5x5 fecha para iniciante e para quem informou
+  condição de saúde.
+- Os planos prontos **precisam entrar na revisão CREF**, como as outras regras de treino.
+
 Ideias que ficaram para depois: aquecimento sugerido, séries combinadas (bi-set), exercícios criados pela pessoa, meta de
 peso, mapa de calor do ano e importar treinos de outros apps.
 

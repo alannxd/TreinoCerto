@@ -165,6 +165,8 @@ export interface PlanoTreino {
   criadoEm: string; // ISO date
   objetivo: Objetivo;
   nivel: Nivel;
+  /** Plano pronto escolhido pela pessoa. Ausente quando o app montou o plano. */
+  prontoId?: string;
   divisao: string; // ex.: "Superior/Inferior 4x"
   sessoes: Sessao[];
   /** Volume semanal real por grupo (nº de séries), para conferência. */

@@ -5,7 +5,7 @@ import type { TreinoFeito } from '../domain/treino';
 import { dataLonga } from '../ui/formatos';
 import { criarEstilos, useTema } from '../ui/TemaContexto';
 import { AMEIXA, fontes, misturar, raio } from '../ui/tema';
-import { corDaSessao, partesDoNome } from '../ui/textos';
+import { corDaSessao, marcaDoTreino, partesDoNome } from '../ui/textos';
 import { Texto } from './Texto';
 
 const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
@@ -52,7 +52,7 @@ export function Calendario({ ano, mes, dias, aoTocar }: Props) {
               );
             }
             const [treino] = treinos;
-            const { letra } = partesDoNome(treino);
+            const letra = marcaDoTreino(treino);
             return (
               <Pressable
                 key={coluna} onPress={() => aoTocar(treinos)} accessibilityRole="button" style={styles.casa}

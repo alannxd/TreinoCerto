@@ -21,6 +21,7 @@ Grátis, sem conta, sem anúncio e sem internet.
 ## O que ele faz
 
 - **Monta o plano** pelo seu objetivo, nível, dias, tempo, equipamento, dores e foco.
+- **10 planos e 13 treinos prontos**, na academia, com halteres ou sem nada, adaptados às suas dores e ao seu equipamento.
 - **140 exercícios com demonstração 3D** feita por este projeto, com os músculos em destaque.
 - **Treino ao vivo:** série, descanso, carga e repetições. Se fechar o app, o treino continua de onde parou.
 - **Sugere a próxima carga** pelo que você fez e por como foi a série.
