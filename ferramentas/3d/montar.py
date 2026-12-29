@@ -11,7 +11,7 @@ import sys
 from functools import lru_cache
 
 import imageio_ffmpeg
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 
 FORCA, CONTROLE, PAUSA, FPS = 1.1, 2.0, 0.35, 30  # iguais aos de src/components/Demonstracao.tsx
 FUNDO = (0x1C, 0x12, 0x26)
@@ -43,7 +43,9 @@ def abrir(caminho):
     alfa = im.getchannel('A')
     # O chão é translúcido: some nas bordas do quadro sem apagar a pessoa nem o aparelho.
     chao = ImageChops.multiply(alfa, borda(im.size))
-    im.putalpha(Image.composite(alfa, chao, alfa.point(lambda v: 255 if v > 246 else 0)))
+    # O contorno, de um pixel, fica junto com o corpo: sem isso ele sai serrilhado perto da borda.
+    solido = alfa.point(lambda v: 255 if v > 246 else 0).filter(ImageFilter.MaxFilter(3))
+    im.putalpha(Image.composite(alfa, chao, solido))
     fundo = Image.new('RGBA', im.size, FUNDO + (255,))
     return Image.alpha_composite(fundo, im).convert('RGB'), alfa
 

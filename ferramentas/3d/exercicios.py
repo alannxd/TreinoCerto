@@ -725,7 +725,7 @@ ex('remada_alta_barra', 'trapezio', 'ombros biceps', 30, dict(EM_PE, mao=(0.2, 0
    lambda: monta(nas_maos(barra(0.13, 1.15))))
 ex('encolhimento_smith', 'trapezio', '', 150, dict(EM_PE, mao=(0.27, 0.17, 0.79), palma=(0, -1, 0), cotovelo=(1, -0.6, 0), encolher=-4), dict(mao=(0.27, 0.17, 0.865), encolher=20),
    lambda: monta(smith(0.17, 1.95), nas_maos(barra_smith())))
-ex('abducao_em_pe', 'abdutores', 'gluteos', 20, dict(NO_POSTE, perna=(180, 180), abducao=2), dict(abducao=38), lambda: monta(poste(-0.42, 0.3)), 10)
+ex('abducao_em_pe', 'abdutores', 'gluteos', 160, dict(NO_POSTE, perna=(180, 180), abducao=2), dict(abducao=38), lambda: monta(poste(-0.42, 0.3)), 10)
 
 
 ARCOS = {
